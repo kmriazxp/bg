@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ভায়োলেন্স ফিড — Beautiful Bhaluka</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface2: #eef1f5;
+    --border: #d0d7de;
+    --accent: #1a7f37;
+    --accent2: #0969da;
+    --text: #1f2328;
+    --text-muted: #57606a;
+    --danger: #cf222e;
+    --gold: #9a6700;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  html.dark {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #30363d;
+    --accent: #2ea043;
+    --accent2: #58a6ff;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --danger: #f85149;
+    --gold: #d29922;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  html.dark .post-media { background: #000; }
+  .post-media { background: #f0f0f0; }
+  .comment-bubble {
+    background: linear-gradient(135deg, #eef4fb, #e8f0f9);
+    border-color: rgba(9,105,218,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .comment-bubble::before {
+    border-right-color: rgba(9,105,218,0.2);
+  }
+  .comment-avatar {
+    background: linear-gradient(135deg, #c8ddf5, #a8c8ef);
+    border-color: rgba(9,105,218,0.3);
+    box-shadow: 0 0 8px rgba(9,105,218,0.1);
+    color: var(--accent2);
+  }
+  .comment-name { color: #0550ae; }
+  .comment-text { color: #1f2328; }
+  .drawer {
+    background: #ffffff;
+    border-right-color: var(--border);
+    box-shadow: none;
+  }
+  #lightbox { background: rgba(0,0,0,0.92); }
+  .reaction-btn { background: var(--surface2); }
+  html.dark .comment-bubble {
+    background: linear-gradient(135deg, #1c2230, #1a1f2e);
+    border-color: rgba(88,166,255,0.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  html.dark .comment-bubble::before {
+    border-right-color: rgba(88,166,255,0.15);
+  }
+  html.dark .comment-avatar {
+    background: linear-gradient(135deg, #2d3748, #1e2a3a);
+    border-color: rgba(88,166,255,0.3);
+    box-shadow: 0 0 8px rgba(88,166,255,0.1);
+    color: var(--accent2);
+  }
+  html.dark .comment-name { color: #58a6ff; }
+  html.dark .comment-text { color: #e6edf3; }
+  html.dark .drawer {
+    background: #161b22;
+    border-right-color: var(--border);
+    box-shadow: 4px 0 32px rgba(0,0,0,0.5);
+  }
+  html.dark .reaction-btn { background: var(--surface2); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── Header ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Tiro Bangla', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; text-decoration: none;
+  }
+  .logo-icon { font-size: 1.9rem; display:inline-flex; align-items:center; }
+  .logo-icon img { height:32px; width:32px; object-fit:contain; border-radius:6px; }
+  .logo-sub { font-size: 0.68rem; color: var(--text-muted); font-weight: 400; display: block; margin-top: -3px; font-family: 'Hind Siliguri', sans-serif; }
+  .header-right { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 8px; border: none;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3fb950; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #ff6b6b; }
+  .btn-gold { background: rgba(210,153,34,0.15); color: var(--gold); border: 1px solid rgba(210,153,34,0.3); }
+  .btn-gold:hover { background: rgba(210,153,34,0.25); }
+  .icon-btn {
+    background: none; border: none; color: var(--text-muted);
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .icon-btn:hover { background: var(--surface2); color: var(--text); }
+  #profileBtn { color: var(--gold); }
+  #profileBtn:hover { background: rgba(210,153,34,0.15); color: var(--gold); }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+  /* ── Layout ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  /* ── Post Card ── */
+  .post-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 20px;
+    overflow: hidden; transition: border-color 0.2s;
+    animation: fadeIn 0.4s ease;
+  }
+  .post-card:hover { border-color: #3d444d; }
+  @keyframes fadeIn  { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeOut { from { opacity:1; transform:translateY(0); }   to { opacity:0; transform:translateY(-8px); } }
+
+  .post-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px; }
+  .post-author { display:flex; align-items:center; gap:10px; }
+  .author-avatar {
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.75rem; font-weight:700; color:#fff;
+    flex-shrink:0; overflow:hidden;
+    border: 2px solid rgba(46,160,67,0.4);
+  }
+  .author-avatar img { width:100%; height:100%; object-fit:cover; }
+  .author-avatar.no-img { background: linear-gradient(135deg, #2ea043, #58a6ff); font-size:1rem; }
+  .author-name {
+    font-size:0.9rem; font-weight:600; color:var(--text);
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .admin-badge {
+    background: var(--gold); color:#000;
+    font-size:0.62rem; font-weight:700;
+    padding:1px 6px; border-radius:4px; letter-spacing:0.3px;
+  }
+  .blue-tick {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:17px; height:17px; border-radius:50%;
+    background: #1d9bf0;
+    color:#fff; font-size:0.65rem; font-weight:900;
+    line-height:1; flex-shrink:0;
+    box-shadow: 0 0 0 1.5px rgba(29,155,240,0.3);
+  }
+  .post-time { font-size:0.75rem; color:var(--text-muted); margin-top:1px; }
+  .post-menu-btn {
+    background:none; border:none; color:var(--text-muted);
+    cursor:pointer; font-size:1.2rem; padding:4px 8px;
+    border-radius:6px; transition:background 0.2s;
+  }
+  .post-menu-btn:hover { background:var(--surface2); color:var(--text); }
+
+  /* ── Media ── */
+  .post-media {
+    position:relative; background:#000;
+    overflow:hidden; touch-action:pan-y;
+    transition: height 0.3s ease;
+  }
+  .slides-track {
+    display:flex; transition:transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    will-change:transform;
+  }
+  .slide-item {
+    min-width:100%; position:relative;
+  }
+  .slide-item img {
+    width:100%; display:block; object-fit:contain; background:#000;
+    cursor:zoom-in;
+  }
+  .slide-item video {
+    width:100%; display:block; max-height:80vh; object-fit:contain; background:#000;
+    cursor:default;
+  }
+  .media-count-badge {
+    position:absolute; top:10px; right:10px;
+    background:rgba(0,0,0,0.65); color:#fff;
+    font-size:0.75rem; font-weight:600;
+    padding:3px 9px; border-radius:20px;
+    backdrop-filter:blur(4px);
+  }
+  .media-dots { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:5px; pointer-events:none; }
+  .media-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.4); transition:all 0.2s; }
+  .media-dot.active { background:#fff; width:18px; border-radius:3px; }
+
+  /* ── Slide Arrows ── */
+  /* ── Slide Arrows — pill style ── */
+  .slide-arrow {
+    position:absolute; top:50%; transform:translateY(-50%);
+    background:linear-gradient(160deg, rgba(46,160,67,0.72), rgba(30,110,50,0.68));
+    border:1.5px solid rgba(46,160,67,0.55);
+    color:#fff;
+    width:28px; height:54px; border-radius:30px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0px; cursor:pointer; z-index:5;
+    backdrop-filter:blur(8px) saturate(1.4);
+    box-shadow:0 4px 18px rgba(46,160,67,0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+    transition:all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+    opacity:1; user-select:none; -webkit-tap-highlight-color:transparent;
+    overflow:hidden;
+  }
+  .slide-arrow::after {
+    content:'';
+    display:block;
+    width:9px; height:9px;
+    border-top:2.5px solid rgba(255,255,255,0.95);
+    border-right:2.5px solid rgba(255,255,255,0.95);
+    border-radius:1px;
+    flex-shrink:0;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+  }
+  .slide-arrow.prev::after { transform:rotate(-135deg) translateX(-1px); }
+  .slide-arrow.next::after { transform:rotate(45deg) translateX(-1px); }
+  .slide-arrow:hover {
+    background:linear-gradient(160deg, rgba(63,185,80,0.88), rgba(46,160,67,0.82));
+    border-color:rgba(63,185,80,0.85);
+    width:32px; height:60px;
+    box-shadow:0 6px 24px rgba(46,160,67,0.55), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .slide-arrow:active { transform:translateY(-50%) scale(0.9); opacity:0.85; }
+  .slide-arrow.prev { left:0; border-radius:0 30px 30px 0; border-left:none; }
+  .slide-arrow.next { right:0; border-radius:30px 0 0 30px; border-right:none; }
+  .slide-arrow.hidden { display:none; }
+  html.light .slide-arrow {
+    background:linear-gradient(160deg, rgba(26,127,55,0.80), rgba(15,90,35,0.75));
+    border-color:rgba(26,127,55,0.6);
+    box-shadow:0 4px 18px rgba(26,127,55,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  html.light .slide-arrow:hover {
+    background:linear-gradient(160deg, rgba(26,127,55,0.95), rgba(15,90,35,0.9));
+    border-color:rgba(26,127,55,0.9);
+    box-shadow:0 6px 24px rgba(26,127,55,0.45), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  /* ── Lightbox ── */
+  #lightbox {
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(0,0,0,0.95);
+    display:flex; align-items:center; justify-content:center;
+    animation:fadeIn 0.2s ease;
+    touch-action:pan-y;
+  }
+  #lightbox.hidden { display:none; }
+  #lightbox .lb-track {
+    display:flex; transition:transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    width:100vw;
+  }
+  #lightbox .lb-slide {
+    min-width:100vw; display:flex; align-items:center; justify-content:center;
+    padding:50px 10px;
+  }
+  #lightbox .lb-slide img {
+    max-width:100%; max-height:90vh; object-fit:contain; border-radius:6px;
+    user-select:none;
+  }
+  #lightbox .lb-slide video {
+    max-width:100%; max-height:90vh; border-radius:6px;
+  }
+  #lightbox .lb-close {
+    position:fixed; top:14px; right:14px;
+    background:rgba(255,255,255,0.15); border:none; color:#fff;
+    width:40px; height:40px; border-radius:50%; font-size:1.3rem;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(6px); z-index:10;
+    transition:background 0.2s;
+  }
+  #lightbox .lb-close:hover { background:rgba(255,255,255,0.28); }
+  #lightbox .lb-counter {
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    color:rgba(255,255,255,0.7); font-size:0.85rem; letter-spacing:1px;
+  }
+  #lightbox .lb-arrow {
+    position:fixed; top:50%; transform:translateY(-50%);
+    background:rgba(255,255,255,0.12); border:none; color:#fff;
+    width:44px; height:44px; border-radius:50%; font-size:1.3rem;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(6px); transition:background 0.2s; z-index:10;
+  }
+  #lightbox .lb-arrow:hover { background:rgba(255,255,255,0.25); }
+  #lightbox .lb-prev { left:12px; }
+  #lightbox .lb-next { right:12px; }
+
+  /* ── Post Text ── */
+  .post-body { padding:12px 16px; }
+  .post-caption { font-size:0.92rem; line-height:1.6; color:var(--text); white-space:pre-wrap; word-break:break-word; }
+  .post-caption-toggle { color:var(--accent2); cursor:pointer; font-size:0.85rem; background:none; border:none; padding:0; margin-top:4px; display:block; }
+
+  /* ── Reactions ── */
+  .post-actions { padding:10px 16px 12px; border-top:1px solid var(--border); }
+  .reaction-row { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; overflow-x:auto; margin-bottom:8px; scrollbar-width:none; }
+  .reaction-row::-webkit-scrollbar { display:none; }
+  .comment-row { display:flex; align-items:center; padding-top:4px; border-top:1px solid rgba(48,54,61,0.5); }
+  .view-count-badge {
+    margin-left:auto; font-size:0.8rem; color:var(--text-muted);
+    display:flex; align-items:center; gap:3px;
+  }
+  .reaction-btn {
+    display:inline-flex; flex-direction:row; align-items:center; gap:5px;
+    background:var(--surface2); border:1px solid transparent;
+    border-radius:14px; padding:6px 10px;
+    font-size:0.85rem; font-weight:500; cursor:pointer; transition:border-color 0.18s, background 0.18s, color 0.18s;
+    color:var(--text-muted); font-family:'Hind Siliguri',sans-serif;
+    min-width:52px; justify-content:center;
+  }
+  .reaction-btn:hover { border-color:var(--border); color:var(--text); }
+  .reaction-btn.reacted { background:rgba(46,160,67,0.15); border-color:var(--accent); color:var(--accent); }
+  .reaction-btn .emoji { font-size:1rem; display:inline-block; }
+
+  @keyframes em-heart  { 0%,100%{transform:scale(1)} 30%{transform:scale(1.4)} 60%{transform:scale(0.88)} 80%{transform:scale(1.2)} }
+  @keyframes em-laugh  { 0%,100%{transform:rotate(-12deg) scale(1.1)} 50%{transform:rotate(12deg) scale(1.25)} }
+  @keyframes em-wow    { 0%,100%{transform:scale(1) rotate(0)} 25%{transform:scale(1.2) rotate(-8deg)} 75%{transform:scale(1.2) rotate(8deg)} }
+  @keyframes em-sad    { 0%,100%{transform:translateY(0)} 40%{transform:translateY(3px) rotate(-6deg)} 70%{transform:translateY(3px) rotate(6deg)} }
+  @keyframes em-pray   { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-4px) scale(1.18)} }
+
+  .em-heart { animation: em-heart 1s ease-in-out infinite; }
+  .em-laugh { animation: em-laugh 0.65s ease-in-out infinite; }
+  .em-wow   { animation: em-wow   1s ease-in-out infinite; }
+  .em-sad   { animation: em-sad   1.1s ease-in-out infinite; }
+  .em-pray  { animation: em-pray  1s ease-in-out infinite; }
+  .reaction-count { font-size:0.82rem; min-width:14px; text-align:center; }
+  .comment-toggle-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--surface2); border:1px solid var(--border);
+    color:var(--text-muted); font-size:0.83rem;
+    cursor:pointer; padding:6px 12px; border-radius:20px;
+    font-family:'Hind Siliguri',sans-serif;
+    transition:background 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .comment-toggle-btn:hover { color:var(--accent2); border-color:var(--accent2); background:rgba(88,166,255,0.08); }
+  .comment-toggle-btn .cmt-arrow {
+    font-size:0.7rem; transition:transform 0.2s;
+  }
+  .comment-toggle-btn.open .cmt-arrow { transform:rotate(180deg); }
+
+  /* ── Comments — highlighted ── */
+  .comment-section {
+    padding:14px 16px;
+    border-top:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(88,166,255,0.03) 0%, var(--bg) 100%);
+  }
+  .comment-list { margin-bottom:12px; }
+  .comment-item {
+    display:flex; gap:10px; margin-bottom:10px;
+    animation: fadeIn 0.3s ease;
+  }
+  .comment-avatar {
+    width:32px; height:32px; border-radius:50%;
+    background: linear-gradient(135deg, #1e3a5f, #0d2137);
+    border: 1.5px solid rgba(88,166,255,0.35);
+    box-shadow: 0 0 8px rgba(88,166,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.82rem; font-weight:700; color:var(--accent2);
+    flex-shrink:0;
+  }
+  .comment-bubble {
+    background: linear-gradient(135deg, #1a2236, #1c2230);
+    border: 1px solid rgba(88,166,255,0.2);
+    border-radius:12px; padding:9px 14px;
+    flex:1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.03);
+    position: relative;
+  }
+  .comment-bubble::before {
+    content:''; position:absolute; left:-6px; top:10px;
+    width:0; height:0;
+    border-top:5px solid transparent;
+    border-bottom:5px solid transparent;
+    border-right:6px solid rgba(88,166,255,0.2);
+  }
+  .comment-name { font-size:0.82rem; font-weight:700; color:#79c0ff; margin-bottom:4px; }
+  .comment-text { font-size:0.86rem; line-height:1.55; color:#cdd9e5; }
+  .comment-time { font-size:0.72rem; color:var(--text-muted); margin-top:5px; opacity:0.75; }
+
+  .comment-input-row { display:flex; gap:8px; align-items:flex-end; }
+  .comment-fields { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .input-field {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:8px; padding:8px 12px; color:var(--text);
+    font-family:'Hind Siliguri',sans-serif; font-size:0.85rem;
+    outline:none; transition:border-color 0.2s; width:100%;
+  }
+  .input-field:focus { border-color:var(--accent2); }
+  .input-field::placeholder { color:var(--text-muted); }
+  textarea.input-field { resize:none; min-height:60px; line-height:1.4; }
+  .submit-comment-btn {
+    background:var(--accent2); border:none; color:#fff;
+    width:38px; height:38px; border-radius:8px; cursor:pointer; font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition:background 0.2s; flex-shrink:0;
+  }
+  .submit-comment-btn:hover { background:#79c0ff; }
+
+  /* ── Empty State ── */
+  .empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); }
+
+  /* ── Skeleton Loader ── */
+  .skeleton-card {
+    background:var(--surface); border-radius:var(--radius);
+    padding:18px; margin-bottom:18px;
+    border:1px solid var(--border);
+  }
+  .skeleton-line {
+    background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius:6px; height:14px; margin-bottom:10px;
+  }
+  .skeleton-line.short  { width:40%; }
+  .skeleton-line.medium { width:70%; }
+  .skeleton-line.full   { width:100%; }
+  .skeleton-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%);
+    background-size:200% 100%;
+    animation: shimmer 1.4s infinite;
+    flex-shrink:0;
+  }
+  .skeleton-media {
+    width:100%; height:220px; border-radius:8px; margin:12px 0;
+    background: linear-gradient(90deg, var(--surface2) 25%, var(--border) 50%, var(--surface2) 75%);
+    background-size:200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .empty-icon { font-size:3rem; margin-bottom:16px; }
+  .empty-title { font-size:1.1rem; font-weight:600; margin-bottom:6px; }
+  .empty-sub { font-size:0.88rem; }
+
+  /* ── Modals ── */
+  .modal-overlay {
+    position:fixed; inset:0; z-index:200;
+    background:rgba(0,0,0,0.78);
+    display:flex; align-items:center; justify-content:center;
+    padding:16px; animation:fadeIn 0.2s ease;
+  }
+  .modal-overlay.hidden { display:none; }
+  .modal {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; width:100%; max-width:520px;
+    max-height:90vh; overflow-y:auto;
+    box-shadow:var(--shadow); animation:slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+  .modal-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 20px 14px; border-bottom:1px solid var(--border);
+  }
+  .modal-title { font-size:1rem; font-weight:600; }
+  .modal-close { background:none; border:none; color:var(--text-muted); font-size:1.3rem; cursor:pointer; padding:4px 8px; border-radius:6px; transition:color 0.2s; }
+  .modal-close:hover { color:var(--text); }
+  .modal-body { padding:18px 20px; }
+  .modal-footer { padding:14px 20px; border-top:1px solid var(--border); display:flex; gap:10px; justify-content:flex-end; }
+  .field-label { font-size:0.82rem; font-weight:600; color:var(--text-muted); margin-bottom:6px; display:block; letter-spacing:0.3px; }
+  .field-group { margin-bottom:14px; }
+
+  /* ── Profile Panel ── */
+  .profile-header-box {
+    display:flex; align-items:center; gap:16px;
+    background:var(--surface2); border-radius:12px; padding:16px; margin-bottom:18px;
+  }
+  .profile-big-avatar {
+    width:60px; height:60px; border-radius:50%;
+    background:linear-gradient(135deg,#2ea043,#58a6ff);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; font-weight:700; color:#fff;
+    flex-shrink:0; overflow:hidden; cursor:pointer;
+    border:3px solid rgba(46,160,67,0.5);
+    position:relative;
+  }
+  .profile-big-avatar img { width:100%; height:100%; object-fit:cover; }
+  .profile-big-avatar .avatar-edit-hint {
+    position:absolute; inset:0; background:rgba(0,0,0,0.5);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; opacity:0; transition:opacity 0.2s;
+    border-radius:50%;
+  }
+  .profile-big-avatar:hover .avatar-edit-hint { opacity:1; }
+  .profile-info-text { flex:1; }
+  .profile-display-name { font-size:1rem; font-weight:700; margin-bottom:3px; }
+  .profile-display-id { font-size:0.78rem; color:var(--text-muted); }
+
+  /* ── Admin List ── */
+  .admin-list-item {
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--surface2); border-radius:10px;
+    padding:10px 14px; margin-bottom:8px;
+  }
+  .admin-list-left { display:flex; align-items:center; gap:10px; }
+  .admin-list-avatar {
+    width:34px; height:34px; border-radius:50%;
+    background:linear-gradient(135deg,#2ea043,#58a6ff);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.85rem; font-weight:700; color:#fff; flex-shrink:0; overflow:hidden;
+  }
+  .admin-list-avatar img { width:100%; height:100%; object-fit:cover; }
+  .admin-list-name { font-size:0.88rem; font-weight:600; }
+  .admin-list-id { font-size:0.75rem; color:var(--text-muted); }
+  .superadmin-tag { font-size:0.62rem; background:var(--gold); color:#000; padding:1px 6px; border-radius:4px; font-weight:700; }
+
+  /* ── Upload Zone ── */
+  .upload-zone {
+    border:2px dashed var(--border); border-radius:10px;
+    padding:30px 20px; text-align:center; cursor:pointer;
+    transition:border-color 0.2s; color:var(--text-muted); font-size:0.88rem;
+  }
+  .upload-zone:hover { border-color:var(--accent2); color:var(--accent2); }
+  .upload-zone input { display:none; }
+  .upload-icon { font-size:2rem; margin-bottom:8px; }
+  .preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:8px; margin-top:10px; }
+  .preview-item { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:1; }
+  .preview-item img, .preview-item video { width:100%; height:100%; object-fit:cover; }
+  .preview-item .file-progress-overlay {
+    position:absolute; inset:0; background:rgba(0,0,0,0.55);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:5px; transition:opacity 0.3s;
+  }
+  .preview-item .file-progress-overlay.done { opacity:0; pointer-events:none; }
+  .preview-item .file-progress-ring {
+    font-size:0.78rem; font-weight:700; color:#fff;
+  }
+  .preview-item .file-progress-bar-wrap {
+    width:70%; height:4px; background:rgba(255,255,255,0.3); border-radius:4px; overflow:hidden;
+  }
+  .preview-item .file-progress-bar-fill {
+    height:100%; background:var(--accent); border-radius:4px;
+    transition:width 0.2s ease;
+  }
+  .preview-item .file-status-icon {
+    font-size:1.3rem;
+  }
+  .preview-remove {
+    position:absolute; top:3px; right:3px;
+    background:var(--danger); border:none; color:#fff;
+    width:20px; height:20px; border-radius:50%; font-size:0.7rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ── Floating Buttons ── */
+  .fab-group { position:fixed; bottom:20px; right:20px; z-index:50; display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .admin-panel-btn {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:50%; width:46px; height:46px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:1.2rem; box-shadow:var(--shadow); transition:all 0.2s;
+  }
+  .admin-panel-btn:hover { border-color:var(--gold); transform:scale(1.05); }
+
+  /* ── Toast ── */
+  .toast {
+    position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:20px; padding:8px 18px;
+    font-size:0.85rem; color:var(--text); z-index:999;
+    animation:toastIn 0.3s ease, toastOut 0.3s ease 1.7s forwards;
+    pointer-events:none; white-space:nowrap;
+  }
+  @keyframes toastIn { from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);} }
+  @keyframes toastOut { to{opacity:0;transform:translateX(-50%) translateY(10px);} }
+
+  .share-btn {
+    display:inline-flex; align-items:center; gap:5px;
+    background:none; border:1px solid var(--border);
+    color:var(--text-muted); font-size:0.8rem;
+    cursor:pointer; padding:5px 10px; border-radius:20px;
+    font-family:'Hind Siliguri',sans-serif;
+    transition:all 0.18s; white-space:nowrap;
+  }
+  .share-btn:hover { border-color:var(--accent2); color:var(--accent2); background:rgba(88,166,255,0.08); }
+  .share-btn.copied { border-color:var(--accent); color:var(--accent); background:rgba(46,160,67,0.1); }
+
+  .post-meta-row { display:flex; align-items:center; gap:4px; }
+  .divider { border:none; border-top:1px solid var(--border); margin:14px 0; }
+  .section-title { font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:10px; }
+
+  /* ── Type Tab Bar ── */
+  .type-bar {
+    position: sticky; top: 60px; z-index: 91;
+    background: var(--bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+  }
+  .type-tab {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 3px; padding: 10px 6px 8px;
+    background: none; border: none; border-bottom: 2px solid transparent;
+    color: var(--text-muted); font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.72rem; font-weight: 500; cursor: pointer;
+    transition: all 0.18s;
+  }
+  .type-tab .tab-icon { font-size: 1.15rem; line-height: 1; }
+  .type-tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .type-tab.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* ── Date Filter Bar ── */
+  .filter-bar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+    white-space: nowrap; display: flex; align-items: center; gap: 5px;
+  }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  .filter-chip {
+    padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text-muted);
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.18s; white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--accent2); color: var(--accent2); }
+  .filter-chip.active { background: rgba(88,166,255,0.15); border-color: var(--accent2); color: var(--accent2); }
+  .filter-date-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .filter-date-label { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+  .filter-date-input {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 10px; color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif; font-size: 0.8rem;
+    outline: none; cursor: pointer; transition: border-color 0.2s;
+  }
+  .filter-date-input:focus { border-color: var(--accent2); }
+  .filter-date-input::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; }
+  .filter-clear-btn {
+    background: none; border: 1px solid transparent; color: var(--text-muted);
+    font-size: 0.78rem; padding: 4px 8px; border-radius: 6px;
+    cursor: pointer; font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.18s; white-space: nowrap;
+  }
+  .filter-clear-btn:hover { border-color: var(--danger); color: var(--danger); }
+  .filter-result-info {
+    font-size: 0.78rem; color: var(--text-muted);
+    padding: 4px 0 0; width: 100%;
+  }
+  .filter-result-info span { color: var(--accent2); font-weight: 600; }
+
+  /* ── App Drawer ── */
+  .drawer-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0); pointer-events: none;
+    transition: background 0.3s;
+  }
+  .drawer-overlay.open {
+    background: rgba(0,0,0,0.6); pointer-events: all;
+  }
+  .drawer {
+    position: fixed; top: 0; left: 0; z-index: 301;
+    width: 290px; height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    box-shadow: none;
+    display: flex; flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    overflow: hidden;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    padding: 22px 20px 18px;
+    background: linear-gradient(135deg, #0d2137 0%, #111a24 100%);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .drawer-logo {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+  }
+  .drawer-logo-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #1a4a2e, #0d3a22);
+    border: 1.5px solid rgba(46,160,67,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .drawer-logo-text { font-family: 'Tiro Bangla', serif; font-size: 1.05rem; font-weight: 700; color: var(--accent); line-height: 1.25; }
+  .drawer-logo-sub { font-size: 0.7rem; color: var(--text-muted); font-family: 'Hind Siliguri', sans-serif; font-weight: 400; }
+  .drawer-tagline { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+  .drawer-body { flex: 1; overflow-y: auto; padding: 12px 0; }
+  .drawer-section-label {
+    font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.9px;
+    padding: 10px 20px 5px;
+  }
+  .drawer-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 20px; cursor: pointer;
+    color: var(--text); text-decoration: none;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .drawer-item:hover {
+    background: var(--surface2);
+    border-left-color: var(--accent2);
+    color: var(--accent2);
+  }
+  .drawer-item-icon {
+    font-size: 1.15rem; width: 28px; text-align: center; flex-shrink: 0;
+  }
+  .drawer-item-text { font-size: 0.9rem; font-weight: 500; flex: 1; }
+  .drawer-item-ext { font-size: 0.7rem; color: var(--text-muted); }
+  .drawer-divider { border: none; border-top: 1px solid var(--border); margin: 8px 20px; }
+
+  .drawer-foot {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem; color: var(--text-muted);
+    text-align: center; flex-shrink: 0;
+  }
+
+  .hamburger-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); padding: 6px 8px;
+    border-radius: 8px; display: flex; flex-direction: column;
+    gap: 5px; transition: color 0.2s;
+  }
+  .hamburger-btn:hover { color: var(--text); background: var(--surface2); }
+  .hamburger-btn span {
+    display: block; width: 20px; height: 2px;
+    background: currentColor; border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  @media (max-width:480px) {
+    .header { padding:0 14px; }
+    .filter-bar { padding: 8px 14px; }
+    .container { padding:16px 10px 80px; }
+    .modal { border-radius:12px; }
+    .drawer { width: 270px; }
+  }
+
+  /* ── Refresh Bar ── */
+  .refresh-bar {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .refresh-feed-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.82rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 20px; cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.2s;
+  }
+  .refresh-feed-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(46,160,67,0.08); }
+  .refresh-feed-btn.spinning .refresh-icon { display: inline-block; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Back to Top ── */
+  #backToTopBtn {
+    position: fixed; bottom: 82px; right: 18px; z-index: 50;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(145deg, var(--accent), #1a6b2e);
+    border: none;
+    color: #fff; font-size: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(46,160,67,0.45), 0 1px 4px rgba(0,0,0,0.18);
+    transition: all 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    opacity: 0; pointer-events: none; transform: translateY(16px) scale(0.85);
+  }
+  #backToTopBtn::before {
+    content: '';
+    display: block;
+    width: 7px; height: 7px;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    border-radius: 1px;
+    transform: rotate(-45deg) translate(1px, 2px);
+  }
+  #backToTopBtn::after {
+    content: 'TOP';
+    display: block;
+    font-size: 0.46rem; font-weight: 800;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Hind Siliguri', sans-serif;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  #backToTopBtn.visible {
+    opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
+  }
+  #backToTopBtn:hover {
+    background: linear-gradient(145deg, #3fb950, #2ea043);
+    box-shadow: 0 6px 24px rgba(46,160,67,0.6), 0 2px 8px rgba(0,0,0,0.2);
+    transform: translateY(-3px) scale(1.06);
+  }
+  #backToTopBtn:active { transform: scale(0.94); }
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div style="display:flex;align-items:center;gap:10px;">
+<a class="logo" onclick="return false" href="#">
+      <span class="logo-icon" id="headerLogoIcon">🔞</span>
+      <span>
+        <span id="headerLogoText">বিউটিফুল ভালুকা</span>
+        <span class="logo-sub" id="headerLogoSub">ভায়োলেন্স ফিড</span>
+      </span>
+    </a>
+  </div>
+  <div class="header-right">
+    <span id="adminIndicator" style="display:none;font-size:0.78rem;color:var(--gold);font-weight:600;">⭐ এডমিন</span>
+    <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="ডে/ডার্ক মোড" style="font-size:1.1rem;">🌙</button>
+    <button class="icon-btn" id="profileBtn" style="display:none" onclick="openProfileModal()" title="প্রোফাইল">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </button>
+    <button class="icon-btn" id="headerAdminBtn" onclick="openAdminLogin()" title="এডমিন লগইন">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- App Drawer Overlay -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- App Drawer -->
+<div class="drawer" id="appDrawer">
+  <div class="drawer-head">
+    <div class="drawer-logo">
+      <div class="drawer-logo-icon" id="drawerLogoIcon">🔞</div>
+      <div>
+        <div class="drawer-logo-text" id="drawerLogoText">Beautiful Bhaluka</div>
+        <div class="drawer-logo-sub" id="drawerLogoSub">কমিউনিটি ফিড</div>
+      </div>
+    </div>
+    <div class="drawer-tagline" id="drawerTagline"></div>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <!-- Rendered dynamically -->
+  </div>
+  <div class="drawer-foot" id="drawerFoot">© Beautiful Bhaluka</div>
+</div>
+
+<!-- Type Tab Bar -->
+<div class="type-bar">
+  <button class="type-tab active" data-type="all"   onclick="setTypeFilter('all')">
+    <span class="tab-icon">🏠</span><span>সব</span>
+  </button>
+  <button class="type-tab" data-type="image" onclick="setTypeFilter('image')">
+    <span class="tab-icon">🖼️</span><span>ছবি</span>
+  </button>
+  <button class="type-tab" id="refreshFeedBtn" onclick="refreshFeed()">
+    <span class="tab-icon refresh-icon">🔄</span><span>রিফ্রেশ</span>
+  </button>
+  <button class="type-tab" data-type="video" onclick="setTypeFilter('video')">
+    <span class="tab-icon">🎬</span><span>ভিডিও</span>
+  </button>
+  <button class="type-tab" data-type="text"  onclick="setTypeFilter('text')">
+    <span class="tab-icon">📝</span><span>লেখা</span>
+  </button>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">📅 ফিল্টার:</span>
+  <div class="filter-chips">
+    <button class="filter-chip active" data-range="all"   onclick="setFilter('all')">সব</button>
+    <button class="filter-chip"        data-range="today" onclick="setFilter('today')">আজ</button>
+    <button class="filter-chip"        data-range="week"  onclick="setFilter('week')">এই সপ্তাহ</button>
+    <button class="filter-chip"        data-range="month" onclick="setFilter('month')">এই মাস</button>
+  </div>
+  <div class="filter-date-wrap">
+    <span class="filter-date-label">থেকে:</span>
+    <input type="date" class="filter-date-input" id="filterFrom" onchange="setFilter('custom')">
+    <span class="filter-date-label">পর্যন্ত:</span>
+    <input type="date" class="filter-date-input" id="filterTo"   onchange="setFilter('custom')">
+  </div>
+  <button class="filter-clear-btn" id="filterClearBtn" style="display:none" onclick="clearFilter()">✕ ক্লিয়ার</button>
+  <div class="filter-result-info" id="filterResultInfo" style="display:none"></div>
+</div>
+
+<!-- Feed -->
+<div class="container">
+  <div id="feed"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">📭</div>
+    <div class="empty-title">এখনো কোনো পোস্ট নেই</div>
+    <div class="empty-sub">এডমিন পোস্ট করলে এখানে দেখাবে</div>
+  </div>
+  <div id="skeletonLoader">
+    <div class="skeleton-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="skeleton-avatar"></div>
+        <div style="flex:1"><div class="skeleton-line short"></div><div class="skeleton-line" style="width:30%;height:10px;margin-top:4px"></div></div>
+      </div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line full"></div>
+      <div class="skeleton-media"></div>
+    </div>
+    <div class="skeleton-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="skeleton-avatar"></div>
+        <div style="flex:1"><div class="skeleton-line short"></div><div class="skeleton-line" style="width:30%;height:10px;margin-top:4px"></div></div>
+      </div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line full"></div>
+      <div class="skeleton-media"></div>
+    </div>
+    <div class="skeleton-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="skeleton-avatar"></div>
+        <div style="flex:1"><div class="skeleton-line short"></div><div class="skeleton-line" style="width:30%;height:10px;margin-top:4px"></div></div>
+      </div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line full"></div>
+      <div class="skeleton-media"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Back to Top -->
+<button id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান"></button>
+
+<!-- FAB -->
+<div class="fab-group">
+  <button class="admin-panel-btn" id="addPostBtn" style="display:none" onclick="openPostModal()" title="নতুন পোস্ট">✍️</button>
+</div>
+
+<!-- ─── Lightbox ─── -->
+<div id="lightbox" class="hidden"></div>
+
+<!-- ─── Login Modal ─── -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <span class="modal-title">🔐 এডমিন লগইন</span>
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label">এডমিন আইডি</label>
+        <input type="text" class="input-field" id="loginAdminId" placeholder="আইডি দিন" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">পাসওয়ার্ড</label>
+        <input type="password" class="input-field" id="loginAdminPass" placeholder="পাসওয়ার্ড দিন" onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div id="loginError" style="color:var(--danger);font-size:0.82rem;display:none;margin-top:-6px;margin-bottom:8px;">❌ আইডি বা পাসওয়ার্ড ভুল!</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('loginModal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="adminLogin()">লগইন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Profile Modal ─── -->
+<div class="modal-overlay hidden" id="profileModal">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <span class="modal-title">👤 প্রোফাইল সেটিং</span>
+      <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Profile Header -->
+      <div class="profile-header-box">
+        <div class="profile-big-avatar" id="profileBigAvatar" onclick="document.getElementById('avatarUploadInput').click()">
+          <span class="avatar-edit-hint">✏️</span>
+        </div>
+        <input type="file" id="avatarUploadInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+        <div class="profile-info-text">
+          <div class="profile-display-name" id="profileDisplayName">—</div>
+          <div class="profile-display-id" id="profileDisplayId">@—</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px;">
+        <button class="profile-tab active" data-tab="info"    onclick="switchProfileTab('info')">প্রোফাইল</button>
+        <button class="profile-tab"        data-tab="pass"    onclick="switchProfileTab('pass')">পাসওয়ার্ড</button>
+        <button class="profile-tab"        data-tab="admins"  onclick="switchProfileTab('admins')">এডমিন</button>
+      </div>
+
+      <!-- Tab: Info -->
+      <div id="tabInfo">
+        <div class="field-group">
+          <label class="field-label">প্রদর্শন নাম (Display Name)</label>
+          <input type="text" class="input-field" id="editDisplayName" placeholder="নাম লিখুন" maxlength="50">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="saveProfileInfo()">✅ নাম সংরক্ষণ করুন</button>
+
+
+
+      </div>
+
+      <!-- Tab: Password -->
+      <div id="tabPass" style="display:none">
+        <div class="field-group">
+          <label class="field-label">বর্তমান পাসওয়ার্ড</label>
+          <input type="password" class="input-field" id="oldPass" placeholder="বর্তমান পাসওয়ার্ড">
+        </div>
+        <div class="field-group">
+          <label class="field-label">নতুন পাসওয়ার্ড</label>
+          <input type="password" class="input-field" id="newPass" placeholder="নতুন পাসওয়ার্ড">
+        </div>
+        <div class="field-group">
+          <label class="field-label">নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+          <input type="password" class="input-field" id="confirmPass" placeholder="আবার লিখুন">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="changePassword()">🔒 পাসওয়ার্ড পরিবর্তন করুন</button>
+      </div>
+
+      <!-- Tab: Menu -->
+      <div id="tabMenu" style="display:none;visibility:hidden;pointer-events:none;">
+        <!-- Drawer header settings -->
+        <div class="section-title">🏷️ অ্যাপ হেডার (লোগো ও নাম)</div>
+        <div class="field-group">
+          <label class="field-label">লোগো ইমোজি</label>
+          <input type="text" class="input-field" id="drawerSettingIcon" placeholder="যেমন: 🌿 🏘️ 🌸" maxlength="5" style="font-size:1.3rem;letter-spacing:4px;">
+          <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
+            <div id="logoImgPreview" style="width:40px;height:40px;border-radius:8px;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:1.2rem;">🌿</div>
+            <div style="flex:1">
+              <button class="btn btn-outline btn-sm" onclick="document.getElementById('logoImgInput').click()" style="width:100%">🖼️ লোগো ছবি আপলোড</button>
+              <input type="file" id="logoImgInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+              <button class="btn btn-sm" onclick="removeLogo()" style="width:100%;margin-top:6px;background:none;border:1px solid var(--border);color:var(--text-muted);">✕ ছবি সরাও (ইমোজি ব্যবহার করো)</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">সাইটের নাম</label>
+          <input type="text" class="input-field" id="drawerSettingTitle" placeholder="যেমন: Beautiful Bhaluka" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label">সাবটাইটেল</label>
+          <input type="text" class="input-field" id="drawerSettingSubtitle" placeholder="যেমন: কমিউনিটি ফিড" maxlength="50">
+        </div>
+        <div class="field-group">
+          <label class="field-label">ট্যাগলাইন (ঐচ্ছিক)</label>
+          <input type="text" class="input-field" id="drawerSettingTagline" placeholder="যেমন: ভালুকার সেরা অনলাইন পোর্টাল" maxlength="80">
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-bottom:16px;" onclick="saveDrawerSettings()">💾 অ্যাপ হেডার সেভ করুন</button>
+
+        <hr class="divider">
+        <div class="section-title">মেনু আইটেম তালিকা</div>
+        <div id="menuItemsList" style="margin-bottom:12px;"></div>
+
+        <hr class="divider">
+        <div class="section-title">নতুন আইটেম যোগ করুন</div>
+        <div class="field-group">
+          <label class="field-label">আইকন ইমোজি</label>
+          <input type="text" class="input-field" id="newMenuIcon" placeholder="যেমন: 🏠 📰 💉 📍" maxlength="5" style="font-size:1.2rem;letter-spacing:3px;">
+        </div>
+        <div class="field-group">
+          <label class="field-label">নাম / লেবেল</label>
+          <input type="text" class="input-field" id="newMenuLabel" placeholder="যেমন: হোম, নিউজ, ব্লাড ব্যাংক" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label">লিংক (URL)</label>
+          <input type="url" class="input-field" id="newMenuUrl" placeholder="https://... অথবা # (একই পেজে)">
+        </div>
+        <div class="field-group">
+          <label class="field-label">লিংক কোথায় খুলবে?</label>
+          <select class="input-field" id="newMenuTarget">
+            <option value="_self">একই ট্যাবে</option>
+            <option value="_blank">নতুন ট্যাবে</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="addMenuItem()">➕ আইটেম যোগ করুন</button>
+      </div>
+
+      <!-- Tab: Admins -->
+      <div id="tabAdmins" style="display:none">
+        <div class="section-title">এডমিন তালিকা</div>
+        <div id="adminListContainer"></div>
+        <hr class="divider">
+        <div class="section-title">নতুন এডমিন যোগ করুন</div>
+        <div class="field-group">
+          <label class="field-label">আইডি</label>
+          <input type="text" class="input-field" id="newAdminId" placeholder="নতুন এডমিনের আইডি" maxlength="30">
+        </div>
+        <div class="field-group">
+          <label class="field-label">নাম</label>
+          <input type="text" class="input-field" id="newAdminName" placeholder="নাম" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label">পাসওয়ার্ড</label>
+          <input type="password" class="input-field" id="newAdminPass" placeholder="পাসওয়ার্ড সেট করুন" maxlength="50">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="addNewAdmin()">➕ এডমিন যোগ করুন</button>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" onclick="adminLogout()">🚪 লগআউট</button>
+      <button class="btn btn-outline" onclick="closeModal('profileModal')">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── New Post Modal ─── -->
+<div class="modal-overlay hidden" id="postModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">✍️ নতুন পোস্ট</span>
+      <button class="modal-close" onclick="closeModal('postModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label">মিডিয়া (ছবি / ভিডিও) — ঐচ্ছিক</label>
+        <div class="upload-zone" onclick="document.getElementById('mediaInput').click()">
+          <input type="file" id="mediaInput" multiple accept="image/*,video/*" onchange="handleMediaSelect(event)">
+          <div class="upload-icon">📎</div>
+          <div>ক্লিক করে ছবি বা ভিডিও বেছে নিন</div>
+          <div style="font-size:0.78rem;margin-top:4px;color:var(--text-muted)">একাধিক ছবি/ভিডিও আপলোড করা যাবে</div>
+        </div>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">ক্যাপশন / টেক্সট</label>
+        <div class="format-toolbar">
+          <button type="button" class="fmt-btn bold" onclick="applyFormat('postCaption','bold')" title="বোল্ড (Ctrl+B)"><b>B</b> বোল্ড</button>
+          <button type="button" class="fmt-btn blue" onclick="applyFormat('postCaption','blue')" title="নীল রঙ">🔵 নীল</button>
+          <button type="button" class="fmt-btn red"  onclick="applyFormat('postCaption','red')"  title="লাল রঙ">🔴 লাল</button>
+        </div>
+        <textarea class="input-field" id="postCaption" rows="4" placeholder="আপনার বার্তা লিখুন..." onkeydown="handleCaptionKeydown(event,'postCaption')"></textarea>
+        <div class="fmt-hint">টেক্সট সিলেক্ট করে বাটন চাপুন · Ctrl+B = বোল্ড</div>
+      </div>
+    </div>
+    <div class="upload-progress-wrap" id="uploadProgressWrap">
+      <div class="upload-progress-label">
+        <span id="uploadProgressText">আপলোড হচ্ছে...</span>
+        <span id="uploadProgressPct">0%</span>
+      </div>
+      <div class="upload-progress-bar" id="uploadProgressBar"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('postModal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="submitPost()">📤 পোস্ট করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Header Edit Modal ─────────────────────────────────── -->
+<div class="modal-overlay hidden" id="headerEditModal">
+  <div class="modal-box" style="max-width:360px;">
+    <div class="modal-header">
+      <div class="modal-title">🏷️ হেডার পরিবর্তন</div>
+      <button class="modal-close" onclick="closeModal('headerEditModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group" style="display:flex;align-items:center;gap:12px;">
+        <div id="heLogoPreview" style="width:56px;height:56px;border-radius:10px;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface2);font-size:1.8rem;flex-shrink:0;">🌿</div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+          <button class="btn btn-outline" onclick="document.getElementById('heLogoInput').click()" style="width:100%;">🖼️ লোগো ছবি আপলোড</button>
+          <input type="file" id="heLogoInput" accept="image/*" style="display:none" onchange="heHandleLogoUpload(event)">
+          <button class="btn" onclick="heRemoveLogo()" style="width:100%;background:none;border:1px solid var(--border);color:var(--text-muted);font-size:0.8rem;">✕ ছবি সরাও</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">লোগো ইমোজি (ছবি না থাকলে)</label>
+        <input type="text" class="input-field" id="heIcon" placeholder="যেমন: 🌿 🏘️" maxlength="5" style="font-size:1.4rem;letter-spacing:4px;">
+      </div>
+      <div class="field-group">
+        <label class="field-label">সাইটের নাম</label>
+        <input type="text" class="input-field" id="heTitle" placeholder="যেমন: Beautiful Bhaluka" maxlength="40">
+      </div>
+      <div class="field-group">
+        <label class="field-label">সাবটাইটেল</label>
+        <input type="text" class="input-field" id="heSub" placeholder="যেমন: কমিউনিটি ফিড" maxlength="50">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('headerEditModal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="heSave()">💾 সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Delete Confirm Modal ─── -->
+<div class="modal-overlay hidden" id="deleteModal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <span class="modal-title">🗑️ পোস্ট মুছবেন?</span>
+      <button class="modal-close" onclick="closeModal('deleteModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6">এই পোস্টটি চিরতরে মুছে যাবে। নিশ্চিত করুন।</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('deleteModal')">বাতিল</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">হ্যাঁ, মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Edit Post Modal ─── -->
+<div class="modal-overlay hidden" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">✏️ পোস্ট এডিট</span>
+      <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label">ক্যাপশন / টেক্সট</label>
+        <div class="format-toolbar">
+          <button type="button" class="fmt-btn bold" onclick="applyFormat('editCaption','bold')" title="বোল্ড (Ctrl+B)"><b>B</b> বোল্ড</button>
+          <button type="button" class="fmt-btn blue" onclick="applyFormat('editCaption','blue')" title="নীল রঙ">🔵 নীল</button>
+          <button type="button" class="fmt-btn red"  onclick="applyFormat('editCaption','red')"  title="লাল রঙ">🔴 লাল</button>
+        </div>
+        <textarea class="input-field" id="editCaption" rows="5" placeholder="ক্যাপশন লিখুন..." onkeydown="handleCaptionKeydown(event,'editCaption')"></textarea>
+        <div class="fmt-hint">টেক্সট সিলেক্ট করে বাটন চাপুন · Ctrl+B = বোল্ড</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">বিদ্যমান মিডিয়া</label>
+        <div id="editMediaPreview" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+      <div class="field-group" style="margin-top:10px;">
+        <label class="field-label">নতুন মিডিয়া যোগ করুন (ঐচ্ছিক)</label>
+        <div class="upload-zone" onclick="document.getElementById('editMediaInput').click()">
+          <input type="file" id="editMediaInput" multiple accept="image/*,video/*" onchange="handleEditMediaSelect(event)">
+          <div class="upload-icon">📎</div>
+          <div style="font-size:0.85rem;">ক্লিক করে ছবি বা ভিডিও যোগ করুন</div>
+        </div>
+        <div id="editNewPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('editModal')">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveEditPost()">💾 সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.profile-tab {
+  flex:1; padding:9px 6px; background:none; border:none;
+  border-bottom:2px solid transparent; color:var(--text-muted);
+  font-family:'Hind Siliguri',sans-serif; font-size:0.85rem; font-weight:500;
+  cursor:pointer; transition:all 0.2s;
+}
+.profile-tab:hover { color:var(--text); }
+.profile-tab.active { color:var(--accent2); border-bottom-color:var(--accent2); }
+
+/* ── Post Menu Dropdown ── */
+.post-card.pinned { border-color: var(--gold); }
+.pinned-banner {
+  background: linear-gradient(90deg, rgba(210,153,34,0.15), transparent);
+  border-bottom: 1px solid rgba(210,153,34,0.2);
+  padding: 6px 16px;
+  font-size: 0.78rem; font-weight: 600; color: var(--gold);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.post-menu { position:relative; }
+.post-menu-dropdown {
+  position:absolute; right:0; top:calc(100% + 4px);
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:10px; overflow:hidden;
+  min-width:150px; z-index:50;
+  box-shadow:0 8px 24px rgba(0,0,0,0.5);
+  animation:fadeIn 0.15s ease;
+}
+.post-menu-dropdown.hidden { display:none; }
+.post-menu-dropdown button {
+  display:flex; align-items:center; gap:8px;
+  width:100%; padding:10px 14px;
+  background:none; border:none; border-bottom:1px solid var(--border);
+  color:var(--text); font-family:'Hind Siliguri',sans-serif;
+  font-size:0.88rem; cursor:pointer; text-align:left;
+  transition:background 0.15s;
+}
+.post-menu-dropdown button:last-child { border-bottom:none; }
+.post-menu-dropdown button:hover { background:var(--surface); }
+
+/* ── Upload Progress ── */
+.upload-progress-wrap {
+  display:none; margin-top:12px;
+  background:var(--surface2); border-radius:8px; overflow:hidden;
+  border:1px solid var(--border);
+}
+.upload-progress-bar {
+  height:6px; background:var(--accent);
+  width:0%; transition:width 0.3s ease;
+  border-radius:8px;
+}
+.upload-progress-label {
+  font-size:0.78rem; color:var(--text-muted);
+  padding:6px 10px 4px; display:flex; justify-content:space-between;
+}
+
+/* ── Text Formatting Toolbar ── */
+.format-toolbar {
+  display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap;
+}
+.fmt-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text);
+  font-family: 'Hind Siliguri', sans-serif; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.18s; font-weight: 500;
+}
+.fmt-btn:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(88,166,255,0.1); }
+.fmt-btn.bold { font-weight: 700; }
+.fmt-btn.blue { color: #1d6ebb; border-color: rgba(29,110,187,0.4); }
+.fmt-btn.blue:hover { background: rgba(29,110,187,0.12); border-color: #1d6ebb; }
+.fmt-btn.red  { color: #c0392b; border-color: rgba(192,57,43,0.4); }
+.fmt-btn.red:hover  { background: rgba(192,57,43,0.12); border-color: #c0392b; }
+.fmt-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Edit media preview ── */
+.edit-media-thumb {
+  position:relative; width:72px; height:72px;
+  border-radius:8px; overflow:hidden; border:1px solid var(--border);
+}
+.edit-media-thumb img, .edit-media-thumb video {
+  width:100%; height:100%; object-fit:cover;
+}
+.edit-media-thumb .remove-btn {
+  position:absolute; top:2px; right:2px;
+  background:rgba(248,81,73,0.85); border:none; color:#fff;
+  width:20px; height:20px; border-radius:50%; font-size:0.7rem;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+</style>
+
+<script type="module">
+// ══════════════════════════════════════════════════════════════
+//  Firebase + ImgBB + Cloudinary — Community Feed
+// ══════════════════════════════════════════════════════════════
+
+import { initializeApp }         from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+         orderBy, query, serverTimestamp, getDoc, setDoc, increment, writeBatch, getDocs }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyB-CpLXotNM4OTLSH94gPDyKg0sw8XI1NA",
+  authDomain:        "bgram-df88c.firebaseapp.com",
+  projectId:         "bgram-df88c",
+  storageBucket:     "bgram-df88c.firebasestorage.app",
+  messagingSenderId: "640911123181",
+  appId:             "1:640911123181:web:f3edb1bcbac4b81fa622e4",
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ── API Keys ────────────────────────────────────────────────
+const IMGBB_KEY       = "123c08ff3052fbfdac047b1b0b506581";
+const CLD_CLOUD       = "diillpdpr";
+const CLD_PRESET      = "134782656738113";
+
+// ── Firestore refs ───────────────────────────────────────────
+const postsCol    = collection(db, "posts");
+const adminsDoc   = doc(db, "config", "admins");
+const drawerDoc   = doc(db, "config", "drawer");
+const counterDoc  = doc(db, "config", "counter");
+
+
+// ── Constants ────────────────────────────────────────────────
+const SESSION_KEY = "comm_admin_id";
+const REACTIONS   = [
+  { emoji:"❤️", label:"ভালো লাগল", anim:"em-heart" },
+  { emoji:"😂", label:"মজার",       anim:"em-laugh"  },
+  { emoji:"😮", label:"অবাক",       anim:"em-wow"    },
+  { emoji:"😢", label:"দুঃখজনক",   anim:"em-sad"    },
+  { emoji:"🙏", label:"সাধুবাদ",   anim:"em-pray"   },
+];
+
+// ── State ────────────────────────────────────────────────────
+let posts         = [];
+let isLoading     = true;  // true যতক্ষণ Firestore প্রথম snapshot না আসে
+let admins        = [];
+let selectedFiles = []; // {data, type, name, id, status:'pending'|'uploading'|'done'|'error', result:null}
+let isAdmin       = false;
+let currentAdminId= null;
+let deleteTargetId= null;
+let editTargetId  = null;
+let editNewFiles  = [];
+let activeFilter  = { range:"all", from:null, to:null };
+let activeTypeFilter = "all";
+
+function getDeviceId() {
+  let id = localStorage.getItem("__device_id");
+  if(!id){ id="dev_"+Math.random().toString(36).slice(2,12)+Date.now(); localStorage.setItem("__device_id",id); }
+  return id;
+}
+const DEVICE_ID = getDeviceId();
+
+// ══════════════════════════════════════════════════════════════
+//  UPLOAD HELPERS
+// ══════════════════════════════════════════════════════════════
+function showProgress(text, pct) {
+  document.getElementById("uploadProgressWrap").style.display = "block";
+  document.getElementById("uploadProgressText").textContent   = text;
+  document.getElementById("uploadProgressPct").textContent    = pct + "%";
+  document.getElementById("uploadProgressBar").style.width    = pct + "%";
+}
+function hideProgress() {
+  document.getElementById("uploadProgressWrap").style.display = "none";
+  document.getElementById("uploadProgressBar").style.width    = "0%";
+}
+
+async function uploadImage(base64) {
+  // strip data:image/...;base64, prefix
+  const b64 = base64.split(",")[1];
+  const fd  = new FormData();
+  fd.append("key",   IMGBB_KEY);
+  fd.append("image", b64);
+  const res  = await fetch("https://api.imgbb.com/1/upload", { method:"POST", body:fd });
+  const json = await res.json();
+  if(!json.success) throw new Error("ImgBB upload failed");
+  return { url: json.data.url, type:"image/jpeg" };
+}
+
+async function uploadVideoWithProgress(entry) {
+  const base64 = entry.data;
+  const arr  = base64.split(",");
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8 = new Uint8Array(n);
+  while(n--) u8[n] = bstr.charCodeAt(n);
+  const blob = new Blob([u8], { type:mime });
+
+  const fd = new FormData();
+  fd.append("file",          blob, "video.mp4");
+  fd.append("upload_preset", CLD_PRESET);
+  fd.append("resource_type", "video");
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLD_CLOUD}/video/upload`);
+    xhr.upload.onprogress = e => {
+      if(e.lengthComputable) setFileProgress(entry.id, Math.round(e.loaded/e.total*100));
+    };
+    xhr.onload = () => {
+      const json = JSON.parse(xhr.responseText);
+      if(json.error) { reject(new Error("Cloudinary: "+json.error.message)); return; }
+      resolve({ url: json.secure_url, type: mime });
+    };
+    xhr.onerror = () => reject(new Error("নেটওয়ার্ক সমস্যা"));
+    xhr.send(fd);
+  });
+}
+
+async function uploadFiles(files) {
+  // Files are already uploaded in background; just collect results
+  return files.filter(f=>f.status==="done"&&f.result).map(f=>f.result);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ADMINS  (Firestore: config/admins)
+// ══════════════════════════════════════════════════════════════
+const ADMINS_CACHE_KEY = "bb_admins_cache";
+
+async function loadAdmins() {
+  // Cache থেকে আগে দেখাও
+  try {
+    const raw = localStorage.getItem(ADMINS_CACHE_KEY);
+    if(raw){ admins = JSON.parse(raw); return admins; }
+  } catch(e){}
+  // Cache নেই — Firestore থেকে আনো
+  try {
+    const snap = await getDoc(adminsDoc);
+    if(snap.exists()) admins = snap.data().list || [];
+    else admins = [];
+    localStorage.setItem(ADMINS_CACHE_KEY, JSON.stringify(admins));
+  } catch { admins = []; }
+  return admins;
+}
+async function saveAdmins(list) {
+  admins = list;
+  await setDoc(adminsDoc, { list });
+  // Cache আপডেট করো
+  try { localStorage.setItem(ADMINS_CACHE_KEY, JSON.stringify(list)); } catch(e){}
+}
+function getCurrentAdmin() {
+  return admins.find(a => a.id === currentAdminId) || null;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════════════════════
+function openAdminLogin() {
+  if(isAdmin){ openProfileModal(); return; }
+  document.getElementById("loginAdminId").value   = "";
+  document.getElementById("loginAdminPass").value  = "";
+  document.getElementById("loginError").style.display = "none";
+  openModal("loginModal");
+}
+
+async function adminLogin() {
+  const id   = document.getElementById("loginAdminId").value.trim();
+  const pass = document.getElementById("loginAdminPass").value;
+  await loadAdmins();
+  const found = admins.find(a => a.id===id && a.pass===pass);
+  if(found){
+    isAdmin = true; currentAdminId = id;
+    sessionStorage.setItem(SESSION_KEY, id);
+    closeModal("loginModal"); updateAdminUI();
+    showToast("✅ " + found.name + " — লগইন সফল");
+  } else {
+    document.getElementById("loginError").style.display = "block";
+  }
+}
+
+function adminLogout() {
+  isAdmin = false; currentAdminId = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  closeModal("profileModal"); updateAdminUI();
+  showToast("লগআউট সফল");
+}
+
+function updateAdminUI() {
+  document.getElementById("adminIndicator").style.display  = isAdmin ? "block" : "none";
+  document.getElementById("addPostBtn").style.display      = isAdmin ? "flex"  : "none";
+  document.getElementById("profileBtn").style.display      = isAdmin ? "flex"  : "none";
+  document.getElementById("headerAdminBtn").style.display  = isAdmin ? "none"  : "flex";
+  renderFeed(true);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PROFILE
+// ══════════════════════════════════════════════════════════════
+async function openProfileModal() {
+  const admin = getCurrentAdmin(); if(!admin) return;
+  document.getElementById("profileDisplayName").textContent = admin.name;
+  document.getElementById("profileDisplayId").textContent   = "@" + admin.id;
+  const bigAv = document.getElementById("profileBigAvatar");
+  bigAv.innerHTML = `<span class="avatar-edit-hint">✏️</span>`;
+  if(admin.avatar){
+    const img = document.createElement("img"); img.src = admin.avatar;
+    bigAv.insertBefore(img, bigAv.firstChild);
+  } else {
+    const span = document.createElement("span");
+    span.textContent = Array.from(admin.name)[0]||"এ";
+    span.style.cssText = "font-size:1.5rem;font-weight:700;color:#fff;position:relative;z-index:1;";
+    bigAv.insertBefore(span, bigAv.firstChild);
+  }
+  document.getElementById("editDisplayName").value = admin.name;
+  ["oldPass","newPass","confirmPass"].forEach(id=>document.getElementById(id).value="");
+  switchProfileTab("info");
+  await renderAdminList();
+  openDrawerSettingsTab();
+
+  openModal("profileModal");
+}
+
+function switchProfileTab(tab) {
+  ["info","pass","menu","admins"].forEach(t=>{
+    document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1)).style.display = t===tab?"block":"none";
+  });
+  document.querySelectorAll(".profile-tab").forEach(el=>{
+    el.classList.toggle("active", el.dataset.tab===tab);
+  });
+  if(tab==="menu") openDrawerSettingsTab();
+  if(tab==="admins") renderAdminList();
+}
+
+async function saveProfileInfo() {
+  const admin = getCurrentAdmin(); if(!admin) return;
+  const newName = document.getElementById("editDisplayName").value.trim();
+  if(!newName){ showToast("⚠️ নাম দিন"); return; }
+  admin.name = newName;
+  const list = admins.map(a=>a.id===admin.id?admin:a);
+  await saveAdmins(list);
+  document.getElementById("profileDisplayName").textContent = newName;
+  showToast("✅ নাম সংরক্ষণ হয়েছে");
+}
+
+async function handleAvatarUpload(e) {
+  const file = e.target.files[0]; if(!file) return;
+  showToast("⏫ প্রোফাইল ছবি আপলোড হচ্ছে...");
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const res = await uploadImage(ev.target.result);
+      const admin = getCurrentAdmin(); if(!admin) return;
+      admin.avatar = res.url;
+      const list = admins.map(a=>a.id===admin.id?admin:a);
+      await saveAdmins(list);
+
+      // Super admin হলে সব পোস্টের publicAvatar আপডেট করো
+      if(admin.isSuperAdmin) {
+        const snap = await getDocs(query(postsCol, orderBy("time","desc")));
+        const batch = writeBatch(db);
+        snap.docs.forEach(d => {
+          batch.update(d.ref, { publicAvatar: res.url, publicName: admin.name });
+        });
+        await batch.commit();
+        showToast("✅ প্রোফাইল ছবি ও পোস্ট আপডেট হয়েছে");
+      } else {
+        showToast("✅ ছবি আপডেট হয়েছে");
+      }
+
+      openProfileModal();
+    } catch(err) { showToast("❌ আপলোড ব্যর্থ: "+err.message); }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function changePassword() {
+  const old = document.getElementById("oldPass").value;
+  const nw  = document.getElementById("newPass").value;
+  const cnf = document.getElementById("confirmPass").value;
+  const admin = getCurrentAdmin(); if(!admin) return;
+  if(admin.pass !== old){ showToast("❌ বর্তমান পাসওয়ার্ড ভুল"); return; }
+  if(nw.length < 4)     { showToast("⚠️ পাসওয়ার্ড কমপক্ষে ৪ অক্ষর"); return; }
+  if(nw !== cnf)        { showToast("❌ পাসওয়ার্ড মিলছে না"); return; }
+  admin.pass = nw;
+  const list = admins.map(a=>a.id===admin.id?admin:a);
+  await saveAdmins(list);
+  ["oldPass","newPass","confirmPass"].forEach(id=>document.getElementById(id).value="");
+  showToast("✅ পাসওয়ার্ড পরিবর্তন হয়েছে");
+}
+
+async function renderAdminList() {
+  await loadAdmins();
+  const container  = document.getElementById("adminListContainer");
+  const isSuperAdmin = admins.find(a=>a.id===currentAdminId)?.isSuperAdmin;
+  container.innerHTML = admins.map(a=>{
+    const canDelete = isSuperAdmin && !a.isSuperAdmin;
+    const av = a.avatar ? `<img src="${a.avatar}" alt="">` : `<span>${Array.from(a.name)[0]||"এ"}</span>`;
+    return `<div class="admin-list-item">
+      <div class="admin-list-left">
+        <div class="admin-list-avatar">${av}</div>
+        <div>
+          <div class="admin-list-name">${escHtml(a.name)} ${a.isSuperAdmin?'<span class="superadmin-tag">SUPER</span>':""}</div>
+          <div class="admin-list-id">@${escHtml(a.id)}</div>
+        </div>
+      </div>
+      ${canDelete?`<button class="btn btn-danger btn-sm" onclick="removeAdmin('${a.id}')">মুছুন</button>`:""}
+    </div>`;
+  }).join("");
+}
+
+async function addNewAdmin() {
+  const id   = document.getElementById("newAdminId").value.trim();
+  const name = document.getElementById("newAdminName").value.trim();
+  const pass = document.getElementById("newAdminPass").value;
+  if(!id)   { showToast("⚠️ আইডি দিন"); return; }
+  if(!name) { showToast("⚠️ নাম দিন"); return; }
+  if(!pass||pass.length<4){ showToast("⚠️ পাসওয়ার্ড কমপক্ষে ৪ অক্ষর"); return; }
+  await loadAdmins();
+  if(admins.find(a=>a.id===id)){ showToast("❌ এই আইডি আগে থেকেই আছে"); return; }
+  admins.push({id,name,pass,avatar:null,isSuperAdmin:false});
+  await saveAdmins(admins);
+  ["newAdminId","newAdminName","newAdminPass"].forEach(x=>document.getElementById(x).value="");
+  await renderAdminList();
+  showToast("✅ নতুন এডমিন যোগ হয়েছে");
+}
+
+async function removeAdmin(id) {
+  await loadAdmins();
+  await saveAdmins(admins.filter(a=>a.id!==id));
+  await renderAdminList();
+  showToast("🗑️ এডমিন সরানো হয়েছে");
+}
+
+// ══════════════════════════════════════════════════════════════
+//  MODALS
+// ══════════════════════════════════════════════════════════════
+function openModal(id)  { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+// ══════════════════════════════════════════════════════════════
+//  POST MODAL & SUBMIT
+// ══════════════════════════════════════════════════════════════
+function openPostModal() {
+  selectedFiles = [];
+  document.getElementById("previewGrid").innerHTML   = "";
+  document.getElementById("postCaption").value        = "";
+  document.getElementById("mediaInput").value         = "";
+  hideProgress();
+  openModal("postModal");
+}
+
+function handleMediaSelect(e) {
+  Array.from(e.target.files).forEach(f=>{
+    const id = "f_"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+    const entry = {id, type:f.type, name:f.name, data:null, status:"reading", result:null, progress:0};
+    selectedFiles.push(entry);
+    const reader = new FileReader();
+    reader.onload = ev => {
+      entry.data = ev.target.result;
+      entry.status = "uploading";
+      renderPreviews();
+      startFileUpload(entry);
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+async function startFileUpload(entry) {
+  try {
+    let result;
+    if(entry.type.startsWith("video")) {
+      result = await uploadVideoWithProgress(entry);
+    } else {
+      setFileProgress(entry.id, 40, "uploading");
+      result = await uploadImage(entry.data);
+      setFileProgress(entry.id, 100, "done");
+    }
+    entry.result = result;
+    entry.status = "done";
+    entry.progress = 100;
+    renderPreviews();
+    updatePostBtn();
+  } catch(err) {
+    entry.status = "error";
+    renderPreviews();
+    showToast("❌ আপলোড ব্যর্থ: " + err.message);
+  }
+}
+
+function setFileProgress(id, pct, status) {
+  const entry = selectedFiles.find(f=>f.id===id);
+  if(entry){ entry.progress=pct; if(status) entry.status=status; }
+  const bar  = document.getElementById("fpbar_"+id);
+  const ring = document.getElementById("fpring_"+id);
+  const overlay = document.getElementById("fpover_"+id);
+  if(bar)  bar.style.width  = pct+"%";
+  if(ring) ring.textContent = pct+"%";
+  if(overlay && pct>=100) { setTimeout(()=>overlay.classList.add("done"),400); }
+}
+
+function updatePostBtn() {
+  const btn = document.querySelector('#postModal .btn-primary');
+  if(!btn) return;
+  const allDone   = selectedFiles.length && selectedFiles.every(f=>f.status==="done"||f.status==="error");
+  const anyUpload = selectedFiles.some(f=>f.status==="uploading"||f.status==="reading");
+  if(anyUpload) { btn.textContent="⏳ আপলোড হচ্ছে..."; btn.disabled=true; }
+  else          { btn.textContent="📤 পোস্ট করুন";      btn.disabled=false; }
+}
+
+function renderPreviews() {
+  document.getElementById("previewGrid").innerHTML = selectedFiles.map((f,i)=>{
+    const thumb = f.data
+      ? (f.type.startsWith("video")?`<video src="${f.data}" muted></video>`:`<img src="${f.data}" alt="">`)
+      : `<div style="width:100%;height:100%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📎</div>`;
+    const pct = f.progress||0;
+    const isDone = f.status==="done";
+    const isErr  = f.status==="error";
+    const overlayClass = isDone?"file-progress-overlay done":"file-progress-overlay";
+    const icon = isErr?"❌":(isDone?"✅":"");
+    return `<div class="preview-item" id="fpitem_${f.id}">
+      ${thumb}
+      <div class="${overlayClass}" id="fpover_${f.id}">
+        ${icon?`<div class="file-status-icon">${icon}</div>`:`
+        <div class="file-progress-ring" id="fpring_${f.id}">${pct}%</div>
+        <div class="file-progress-bar-wrap"><div class="file-progress-bar-fill" id="fpbar_${f.id}" style="width:${pct}%"></div></div>`}
+      </div>
+      <button class="preview-remove" onclick="removeFile(${i})">✕</button>
+    </div>`;
+  }).join("");
+  updatePostBtn();
+}
+
+function removeFile(i){
+  selectedFiles.splice(i,1);
+  renderPreviews();
+}
+
+async function submitPost() {
+  const caption = document.getElementById("postCaption").value.trim();
+  if(!selectedFiles.length && !caption){ showToast("⚠️ ছবি/ভিডিও অথবা টেক্সট দিন"); return; }
+  if(selectedFiles.some(f=>f.status==="uploading"||f.status==="reading")){
+    showToast("⏳ আপলোড চলছে, একটু অপেক্ষা করুন..."); return;
+  }
+  if(selectedFiles.some(f=>f.status==="error")){ showToast("❌ কিছু ফাইল আপলোড হয়নি"); return; }
+
+  const submitBtn = document.querySelector('#postModal .btn-primary');
+  submitBtn.disabled = true; submitBtn.textContent = "⏳ পোস্ট হচ্ছে...";
+
+  try {
+    const uploaded = await uploadFiles(selectedFiles);
+    const admin    = getCurrentAdmin();
+    const superAdmin = admins.find(a=>a.isSuperAdmin) || admin;
+
+    // Auto-increment postNum
+    const cSnap = await getDoc(counterDoc);
+    const postNum = (cSnap.exists() ? (cSnap.data().postNum||0) : 0) + 1;
+    await setDoc(counterDoc, { postNum }, { merge: true });
+
+    await addDoc(postsCol, {
+      adminId:     currentAdminId,
+      adminName:   admin ? admin.name : "এডমিন",
+      adminAvatar: admin ? admin.avatar : null,
+      publicName:  superAdmin ? superAdmin.name  : (admin ? admin.name  : "এডমিন"),
+      publicAvatar:superAdmin ? superAdmin.avatar : (admin ? admin.avatar: null),
+      media:       uploaded,
+      caption,
+      time:        serverTimestamp(),
+      reactions:   {},
+      comments:    [],
+      views:       0,
+
+      pinned:      false,
+      postNum,
+    });
+    closeModal("postModal");
+    showToast("✅ পোস্ট সফলভাবে প্রকাশিত হয়েছে");
+    try { localStorage.removeItem(CACHE_KEY); } catch(e){}
+    fetchFromFirestore().then(fresh=>{ posts=fresh; renderFeed(true); }).catch(()=>{});
+  } catch(err) {
+    showToast("❌ পোস্ট ব্যর্থ: " + err.message);
+  } finally {
+    submitBtn.disabled = false; submitBtn.textContent = "📤 পোস্ট করুন"; updatePostBtn();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DELETE
+// ══════════════════════════════════════════════════════════════
+function confirmDelete(id) {
+  deleteTargetId = id;
+  openModal("deleteModal");
+  document.getElementById("confirmDeleteBtn").onclick = async () => {
+    await deleteDoc(doc(db,"posts",id));
+    closeModal("deleteModal");
+    showToast("🗑️ পোস্ট মুছে ফেলা হয়েছে");
+    try { localStorage.removeItem(CACHE_KEY); } catch(e){}
+    fetchFromFirestore().then(fresh=>{ posts=fresh; renderFeed(true); }).catch(()=>{});
+  };
+}
+
+// ══════════════════════════════════════════════════════════════
+//  PIN
+// ══════════════════════════════════════════════════════════════
+async function togglePin(postId) {
+  const post = posts.find(p=>p.id===postId); if(!post) return;
+  await updateDoc(doc(db,"posts",postId), { pinned: !post.pinned });
+  showToast(post.pinned ? "পিন সরানো হয়েছে" : "📌 পোস্ট পিন করা হয়েছে");
+  try { localStorage.removeItem(CACHE_KEY); } catch(e){}
+  fetchFromFirestore().then(fresh=>{ posts=fresh; renderFeed(true); }).catch(()=>{});
+}
+
+// ══════════════════════════════════════════════════════════════
+//  POST MENU
+// ══════════════════════════════════════════════════════════════
+function togglePostMenu(postId) {
+  const drop = document.getElementById("menudrop_"+postId); if(!drop) return;
+  const hidden = drop.classList.contains("hidden");
+  document.querySelectorAll(".post-menu-dropdown").forEach(d=>d.classList.add("hidden"));
+  if(hidden) drop.classList.remove("hidden");
+}
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".post-menu"))
+    document.querySelectorAll(".post-menu-dropdown").forEach(d=>d.classList.add("hidden"));
+});
+
+// ══════════════════════════════════════════════════════════════
+//  EDIT POST
+// ══════════════════════════════════════════════════════════════
+function openEditModal(postId) {
+  const post = posts.find(p=>p.id===postId); if(!post) return;
+  editTargetId = postId; editNewFiles = [];
+  document.getElementById("editCaption").value       = post.caption||"";
+  document.getElementById("editNewPreview").innerHTML = "";
+  document.getElementById("editMediaInput").value     = "";
+  const prev = document.getElementById("editMediaPreview");
+  if(!post.media||!post.media.length){
+    prev.innerHTML = `<div style="font-size:0.82rem;color:var(--text-muted);">কোনো মিডিয়া নেই</div>`;
+  } else {
+    prev.innerHTML = post.media.map((m,i)=>{
+      const thumb = m.type.startsWith("video")
+        ? `<video src="${m.url}" muted></video>`
+        : `<img src="${m.url}" alt="">`;
+      return `<div class="edit-media-thumb" id="ethumb_${i}">${thumb}
+        <button class="remove-btn" onclick="removeExistingMedia(${i})">✕</button></div>`;
+    }).join("");
+  }
+  openModal("editModal");
+}
+
+function removeExistingMedia(idx) {
+  const post = posts.find(p=>p.id===editTargetId); if(!post) return;
+  post.media.splice(idx,1);
+  openEditModal(editTargetId);
+}
+
+function handleEditMediaSelect(e) {
+  Array.from(e.target.files).forEach(f=>{
+    const reader = new FileReader();
+    reader.onload = ev=>{ editNewFiles.push({data:ev.target.result,type:f.type}); renderEditNewPreviews(); };
+    reader.readAsDataURL(f);
+  });
+}
+function renderEditNewPreviews() {
+  document.getElementById("editNewPreview").innerHTML = editNewFiles.map((f,i)=>{
+    const thumb = f.type.startsWith("video")?`<video src="${f.data}" muted></video>`:`<img src="${f.data}" alt="">`;
+    return `<div class="edit-media-thumb">${thumb}
+      <button class="remove-btn" onclick="editNewFiles.splice(${i},1);renderEditNewPreviews()">✕</button></div>`;
+  }).join("");
+}
+
+async function saveEditPost() {
+  const post = posts.find(p=>p.id===editTargetId); if(!post) return;
+  const saveBtn = document.querySelector('#editModal .btn-primary');
+  saveBtn.disabled=true; saveBtn.textContent="⏫ আপলোড হচ্ছে...";
+  try {
+    const newUploaded = await uploadFiles(editNewFiles);
+    const caption     = document.getElementById("editCaption").value.trim();
+    const updatedMedia = [...post.media, ...newUploaded];
+    await updateDoc(doc(db,"posts",editTargetId), { caption, media: updatedMedia });
+    closeModal("editModal");
+    showToast("✅ পোস্ট আপডেট হয়েছে");
+  } catch(err){ showToast("❌ আপডেট ব্যর্থ: "+err.message); }
+  finally { saveBtn.disabled=false; saveBtn.textContent="💾 সংরক্ষণ করুন"; }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  REACTIONS
+// ══════════════════════════════════════════════════════════════
+function getReactedKey(postId){ return `react_${postId}_${DEVICE_ID}`; }
+
+let _reactionInProgress = false;
+
+// emoji → Firestore-safe key (codepoint hex string)
+function emojiToKey(emoji){
+  // variation selector (️) বাদ দিয়ে codepoint নাও
+  return [...emoji].filter(c=>c.codePointAt(0)!==0xFE0F)
+    .map(c=>"u"+c.codePointAt(0).toString(16)).join("_");
+}
+async function toggleReaction(postId, emoji) {
+  const post = posts.find(p=>p.id===postId); if(!post) return;
+  const key  = getReactedKey(postId);
+  const prev = localStorage.getItem(key); // prev = emoji string
+  const ref  = doc(db,"posts",postId);
+  const updates = {};
+
+  // Firestore-safe key দিয়ে dot-notation path বানাও
+  const eKey = emojiToKey(emoji);
+  const pKey = prev ? emojiToKey(prev) : null;
+
+  if(prev===emoji){
+    updates[`reactions.${eKey}`] = increment(-1);
+    localStorage.removeItem(key);
+  } else {
+    if(pKey) updates[`reactions.${pKey}`] = increment(-1);
+    updates[`reactions.${eKey}`] = increment(1);
+    localStorage.setItem(key, emoji);
+  }
+
+  // Optimistic UI আগেই আপডেট
+  _reactionInProgress = true;
+  const activeEmoji = localStorage.getItem(key);
+  if(prev===emoji) post.reactions[eKey] = Math.max((post.reactions[eKey]||1)-1,0);
+  else {
+    if(pKey) post.reactions[pKey] = Math.max((post.reactions[pKey]||1)-1,0);
+    post.reactions[eKey] = (post.reactions[eKey]||0)+1;
+  }
+  const postCard = document.getElementById("post_"+postId); if(!postCard) return;
+  postCard.querySelectorAll(".reaction-btn").forEach(btn=>{
+    const btnEmoji = btn.querySelector(".emoji").textContent.trim();
+    const btnKey = emojiToKey(btnEmoji);
+    btn.querySelector(".reaction-count").textContent = post.reactions[btnKey]||"";
+    const isActive = btnEmoji===activeEmoji;
+    btn.classList.toggle("reacted", isActive);
+    const emojiEl = btn.querySelector(".emoji");
+    if(isActive) emojiEl.classList.add(btn.dataset.anim);
+    else         emojiEl.classList.remove(btn.dataset.anim);
+  });
+
+  try { await updateDoc(ref, updates); }
+  catch(e){ console.error("Reaction update failed:", e); showToast("❌ রিয়্যাক্ট সেভ হয়নি"); }
+  setTimeout(()=>{ _reactionInProgress=false; }, 1500);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  COMMENTS
+// ══════════════════════════════════════════════════════════════
+function toggleComments(postId) {
+  const sec = document.getElementById("cmts_"+postId);
+  const btn = document.getElementById("ctoggle_"+postId);
+  if(!sec) return;
+  const isOpen = sec.style.display !== "none";
+  sec.style.display = isOpen ? "none" : "block";
+  if(btn) btn.classList.toggle("open", !isOpen);
+}
+
+async function submitComment(postId) {
+  const nameEl = document.getElementById("cname_"+postId);
+  const textEl = document.getElementById("ctext_"+postId);
+  const name = nameEl.value.trim(); const text = textEl.value.trim();
+  if(!name){ showToast("⚠️ নাম লিখুন"); nameEl.focus(); return; }
+  if(!text){ showToast("⚠️ মন্তব্য লিখুন"); textEl.focus(); return; }
+  const post = posts.find(p=>p.id===postId); if(!post) return;
+  const newComment = { cid: Date.now().toString(36)+Math.random().toString(36).slice(2,6), name, text, time: new Date().toISOString() };
+  const updatedComments = [...(post.comments||[]), newComment];
+  await updateDoc(doc(db,"posts",postId), { comments: updatedComments });
+  nameEl.value=""; textEl.value="";
+}
+
+function renderCommentList(comments, postId) {
+  if(!comments||!comments.length) return `<div style="color:var(--text-muted);font-size:0.82rem;text-align:center;padding:10px 0;">এখনো কোনো মন্তব্য নেই</div>`;
+  return comments.map((c,i)=>`
+    <div class="comment-item" id="citem_${postId}_${i}">
+      <div class="comment-avatar">${Array.from(c.name)[0]||"?"}</div>
+      <div class="comment-bubble">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+          <div>
+            <div class="comment-name">${escHtml(c.name)}</div>
+            <div class="comment-text">${escHtml(c.text)}</div>
+            <div class="comment-time">${timeAgo(c.time)}</div>
+          </div>
+          ${isAdmin?`<button onclick="deleteComment('${postId}','${c.cid||i}')" title="মন্তব্য মুছুন" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.9rem;padding:2px 4px;flex-shrink:0;opacity:0.7;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">🗑</button>`:""}
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+async function deleteComment(postId, cidOrIdx) {
+  if(!isAdmin) return;
+  if(!confirm("এই মন্তব্যটি মুছে ফেলবেন?")) return;
+  const post = posts.find(p=>p.id===postId); if(!post) return;
+  let comments = [...(post.comments||[])];
+  // Try match by cid first, fallback to numeric index
+  const byId = comments.findIndex(c=>c.cid===cidOrIdx);
+  if(byId!==-1) comments.splice(byId,1);
+  else comments.splice(Number(cidOrIdx),1);
+  await updateDoc(doc(db,"posts",postId), { comments });
+  post.comments = comments;
+  const listEl = document.getElementById("clist_"+postId);
+  if(listEl) listEl.innerHTML = renderCommentList(comments, postId);
+  const ccountEl = document.getElementById("ccount_"+postId);
+  if(ccountEl) ccountEl.textContent = comments.length+" মন্তব্য";
+  showToast("🗑 মন্তব্য মুছে ফেলা হয়েছে");
+}
+
+// ══════════════════════════════════════════════════════════════
+//  VIEW TRACKING
+// ══════════════════════════════════════════════════════════════
+// Global observer — একটাই instance, নতুন card যোগ হলে observe করানো হয়
+// View count বন্ধ — Firebase write বাঁচাতে
+function trackViews(){ /* disabled */ }
+
+// ══════════════════════════════════════════════════════════════
+//  MEDIA SLIDER
+// ══════════════════════════════════════════════════════════════
+function goToSlide(postId,idx) {
+  const wrap  = document.getElementById("slide_"+postId); if(!wrap) return;
+  const count = parseInt(wrap.dataset.count||"1");
+  idx = (idx+count)%count;
+  wrap.dataset.cur = idx;
+  const track = document.getElementById("track_"+postId);
+
+  // সব ভিডিও pause + reset, শুধু active slide বাদে
+  if(track){
+    track.querySelectorAll(".slide-item").forEach((slide,i)=>{
+      const vid=slide.querySelector("video");
+      if(vid && i!==idx){ vid.pause(); vid.currentTime=0; }
+    });
+  }
+
+  if(track) track.style.transform = `translateX(-${idx*100}%)`;
+  document.querySelectorAll(`.dot_${postId}`).forEach((d,i)=>d.classList.toggle("active",i===idx));
+  const badge = wrap.querySelector(".media-count-badge");
+  if(badge) badge.textContent = `${idx+1} / ${count}`;
+  // Arrow visibility
+  const arrPrev=document.getElementById("arr_prev_"+postId);
+  const arrNext=document.getElementById("arr_next_"+postId);
+  if(arrPrev) arrPrev.classList.toggle("hidden", idx===0);
+  if(arrNext) arrNext.classList.toggle("hidden", idx===count-1);
+  const slides = track ? track.querySelectorAll(".slide-item") : [];
+  if(slides[idx]){
+    const media = slides[idx].querySelector("img,video");
+    if(media){
+      const setH = ()=>{ const h=media.offsetHeight||media.naturalHeight; if(h) wrap.style.height=h+"px"; };
+      if((media.tagName==="IMG"&&media.complete)||(media.tagName==="VIDEO"&&media.readyState>=1)) setH();
+      else{ media.addEventListener("load",setH,{once:true}); media.addEventListener("loadedmetadata",setH,{once:true}); }
+    }
+  }
+}
+function changeSlide(postId,dir){
+  const wrap=document.getElementById("slide_"+postId); if(!wrap) return;
+  goToSlide(postId,parseInt(wrap.dataset.cur||"0")+dir);
+}
+function initSwipe(wrap){
+  let sx=0,sy=0,drag=false;
+  wrap.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;drag=true;},{passive:true});
+  wrap.addEventListener("touchend",e=>{
+    if(!drag)return;drag=false;
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40) changeSlide(wrap.dataset.id,dx<0?1:-1);
+  },{passive:true});
+}
+function initAllSwipes(){
+  document.querySelectorAll(".post-media[data-count]").forEach(wrap=>{
+    goToSlide(wrap.dataset.id,0);
+    if(parseInt(wrap.dataset.count||"1")>1&&!wrap.dataset.swipeInit){
+      wrap.dataset.swipeInit="1"; initSwipe(wrap);
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  LIGHTBOX
+// ══════════════════════════════════════════════════════════════
+let lbMedia=[],lbIdx=0;
+function openLightbox(postId,startIdx){
+  const post=posts.find(p=>p.id===postId); if(!post)return;
+  lbMedia=post.media; lbIdx=startIdx||0;
+  renderLightbox();
+  document.getElementById("lightbox").classList.remove("hidden");
+  document.body.style.overflow="hidden";
+}
+function closeLightbox(){
+  document.getElementById("lightbox").classList.add("hidden");
+  document.body.style.overflow="";
+  document.querySelectorAll("#lightbox video").forEach(v=>v.pause());
+}
+function lbGo(idx){
+  lbIdx=(idx+lbMedia.length)%lbMedia.length;
+  const track=document.getElementById("lbTrack");
+  if(track) track.style.transform=`translateX(-${lbIdx*100}vw)`;
+  document.getElementById("lbCounter").textContent=`${lbIdx+1} / ${lbMedia.length}`;
+  document.querySelectorAll("#lightbox video").forEach((v,i)=>{if(i!==lbIdx)v.pause();});
+}
+function renderLightbox(){
+  const lb=document.getElementById("lightbox");
+  const items=lbMedia.map(m=>{
+    const el = m.type.startsWith("video")
+      ? `<video src="${m.url}" controls playsinline style="max-width:100%;max-height:88vh;border-radius:6px;"></video>`
+      : `<img src="${m.url}" alt="" style="max-width:100%;max-height:88vh;object-fit:contain;border-radius:6px;user-select:none;" draggable="false">`;
+    return `<div class="lb-slide">${el}</div>`;
+  }).join("");
+  lb.innerHTML=`
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    ${lbMedia.length>1?`<button class="lb-arrow lb-prev" onclick="lbGo(lbIdx-1)">‹</button><button class="lb-arrow lb-next" onclick="lbGo(lbIdx+1)">›</button>`:""}
+    <div class="lb-track" id="lbTrack" style="transform:translateX(-${lbIdx*100}vw)">${items}</div>
+    <div class="lb-counter" id="lbCounter">${lbIdx+1} / ${lbMedia.length}</div>`;
+  let sx=0,sy=0;
+  lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  lb.addEventListener("touchend",e=>{
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dy)>Math.abs(dx)&&dy>60){closeLightbox();return;}
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40) lbGo(lbIdx+(dx<0?1:-1));
+  },{passive:true});
+}
+
+// ══════════════════════════════════════════════════════════════
+//  FILTERS
+// ══════════════════════════════════════════════════════════════
+function setFilter(range){
+  activeFilter.range=range;
+  document.querySelectorAll(".filter-chip").forEach(el=>el.classList.toggle("active",el.dataset.range===range));
+  if(range!=="custom"){
+    document.getElementById("filterFrom").value="";
+    document.getElementById("filterTo").value="";
+    activeFilter.from=null; activeFilter.to=null;
+  } else {
+    activeFilter.from=document.getElementById("filterFrom").value||null;
+    activeFilter.to  =document.getElementById("filterTo").value||null;
+    document.querySelectorAll(".filter-chip").forEach(el=>el.classList.remove("active"));
+  }
+  document.getElementById("filterClearBtn").style.display =
+    (range!=="all"||activeFilter.from||activeFilter.to) ? "inline-flex" : "none";
+  renderFeed(true);
+}
+function clearFilter(){
+  activeFilter={range:"all",from:null,to:null};
+  document.getElementById("filterFrom").value="";
+  document.getElementById("filterTo").value="";
+  document.querySelectorAll(".filter-chip").forEach(el=>el.classList.toggle("active",el.dataset.range==="all"));
+  document.getElementById("filterClearBtn").style.display="none";
+  renderFeed(true);
+}
+function setTypeFilter(type){
+  activeTypeFilter=type;
+  document.querySelectorAll(".type-tab").forEach(el=>el.classList.toggle("active",el.dataset.type===type));
+  renderFeed(true);
+}
+function getFilteredPosts(){
+  if(!posts.length) return [];
+  const now=new Date(); const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const filtered=posts.filter(post=>{
+    const d=new Date(post.time); const postDay=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    if(activeFilter.range==="today")  return postDay.getTime()===today.getTime();
+    if(activeFilter.range==="week"){  const ws=new Date(today);ws.setDate(today.getDate()-today.getDay());return postDay>=ws; }
+    if(activeFilter.range==="month")  return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
+    if(activeFilter.from){ const f=new Date(activeFilter.from); if(postDay<f) return false; }
+    if(activeFilter.to){   const t=new Date(activeFilter.to);   if(postDay>t) return false; }
+    return true;
+  });
+  const byType=filtered.filter(post=>{
+    if(activeTypeFilter==="all")   return true;
+    if(activeTypeFilter==="image") return post.media&&post.media.some(m=>m.type.startsWith("image"));
+    if(activeTypeFilter==="video") return post.media&&post.media.some(m=>m.type.startsWith("video"));
+    if(activeTypeFilter==="text")  return (!post.media||!post.media.length)&&post.caption;
+    return true;
+  });
+  return byType.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+}
+function updateFilterResultInfo(filtered,total){
+  const info=document.getElementById("filterResultInfo");
+  const isFiltered=activeFilter.range!=="all"||activeFilter.from||activeFilter.to;
+  if(!isFiltered){info.style.display="none";return;}
+  info.style.display="block";
+  const labels={today:"আজকের",week:"এই সপ্তাহের",month:"এই মাসের",custom:"নির্বাচিত সময়ের"};
+  info.innerHTML=`${labels[activeFilter.range]||"নির্বাচিত সময়ের"} পোস্ট: <span>${filtered}</span> টি (মোট ${total} টি থেকে)`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER FEED  (Smart Diff — flicker-free)
+// ══════════════════════════════════════════════════════════════
+
+// Build the full HTML string for one post card
+function buildPostHTML(post){
+    const reacted=localStorage.getItem(getReactedKey(post.id));
+    const mediaHTML=renderMedia(post);
+    const captionHTML=post.caption?renderCaption(post.caption):"";
+    const reactionsHTML=REACTIONS.map(r=>{
+      const rKey=emojiToKey(r.emoji);
+      const count=post.reactions[rKey]||post.reactions[r.emoji]||0;
+      const active=reacted===r.emoji?"reacted":"";
+      const animClass=active?r.anim:"";
+      return `<button class="reaction-btn ${active}" onclick="toggleReaction('${post.id}','${r.emoji}')" title="${r.label}" data-anim="${r.anim}">
+        <span class="emoji ${animClass}">${r.emoji}</span>
+        <span class="reaction-count">${count||""}</span>
+      </button>`;
+    }).join("");
+    const adminMenu=isAdmin?`
+      <div class="post-menu" id="menu_${post.id}">
+        <button class="post-menu-btn" onclick="togglePostMenu('${post.id}')">⋯</button>
+        <div class="post-menu-dropdown hidden" id="menudrop_${post.id}">
+          <button onclick="togglePin('${post.id}');togglePostMenu('${post.id}')">${post.pinned?"📌 পিন সরান":"📌 পিন করুন"}</button>
+          <button onclick="openEditModal('${post.id}');togglePostMenu('${post.id}')">✏️ এডিট করুন</button>
+          <button onclick="confirmDelete('${post.id}');togglePostMenu('${post.id}')" style="color:var(--danger)">🗑️ মুছুন</button>
+        </div>
+      </div>`:"";
+    const publicName  =post.publicName  ||post.adminName||"এডমিন";
+    const publicAvatar=post.publicAvatar!==undefined?post.publicAvatar:post.adminAvatar;
+    const postedByBadge=isAdmin&&post.adminId?(()=>{
+      const poster=admins.find(a=>a.id===post.adminId);
+      const superA=admins.find(a=>a.isSuperAdmin);
+      if(poster&&superA&&poster.id!==superA.id)
+        return `<span style="font-size:0.7rem;color:var(--text-muted);background:rgba(88,166,255,0.1);border:1px solid rgba(88,166,255,0.2);border-radius:4px;padding:1px 6px;margin-left:4px;" title="পোস্টকারী এডমিন">✍️ ${escHtml(poster.name)}</span>`;
+      return "";
+    })():"";
+    const avatarHTML=publicAvatar
+      ?`<div class="author-avatar"><img src="${publicAvatar}" alt=""></div>`
+      :`<div class="author-avatar no-img">${Array.from(publicName)[0]||"এ"}</div>`;
+    return `
+<div class="post-card${post.pinned?" pinned":""}" id="post_${post.id}">
+  ${post.pinned?`<div class="pinned-banner">📌 পিন করা পোস্ট</div>`:""}
+  <div class="post-header">
+    <div class="post-author">
+      ${avatarHTML}
+      <div class="author-info">
+        <div class="author-name">${escHtml(publicName)} <span class="blue-tick" title="ভেরিফাইড এডমিন">✓</span>${postedByBadge}</div>
+        <div class="post-time">${timeAgo(post.time)}</div>
+      </div>
+    </div>
+    <div class="post-meta-row">${adminMenu}</div>
+  </div>
+  ${captionHTML?`<div class="post-body">${captionHTML}</div>`:""}
+  ${mediaHTML}
+  <div class="post-actions">
+    <div class="reaction-row">${reactionsHTML}</div>
+    <div class="comment-row">
+      <button class="comment-toggle-btn" id="ctoggle_${post.id}" onclick="toggleComments('${post.id}')">
+        💬
+        <span id="ccount_${post.id}">${(post.comments||[]).length} মন্তব্য</span>
+        <span style="color:var(--accent2);font-size:0.78rem;">· লিখুন</span>
+        <span class="cmt-arrow">▼</span>
+      </button>
+      <button class="share-btn" id="sharebtn_${post.id}" onclick="sharePost('${post.id}')" title="শেয়ার লিংক কপি করুন" style="margin-left:auto;">
+        🔗 শেয়ার
+      </button>
+    </div>
+  </div>
+  <div class="comment-section" id="cmts_${post.id}" style="display:none">
+    <div class="comment-list" id="clist_${post.id}">${renderCommentList(post.comments, post.id)}</div>
+    <div class="comment-input-row">
+      <div class="comment-fields">
+        <input class="input-field" id="cname_${post.id}" placeholder="আপনার নাম লিখুন *" maxlength="40">
+        <textarea class="input-field" id="ctext_${post.id}" placeholder="মন্তব্য লিখুন..." rows="2" onkeydown="if(event.ctrlKey&&event.key==='Enter')submitComment('${post.id}')"></textarea>
+      </div>
+      <button class="submit-comment-btn" onclick="submitComment('${post.id}')" title="মন্তব্য পাঠান">➤</button>
+    </div>
+    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:5px;text-align:right">Ctrl+Enter দিয়েও পাঠাতে পারেন</div>
+  </div>
+</div>`;
+}
+
+// ── Soft update: reactions, views, comments count only (no flicker)
+function softUpdatePost(post){
+  // View count
+  // view count disabled
+
+  // Share count
+
+
+  // Comment count & list (only if section is collapsed — open ones update via submitComment)
+  const sec=document.getElementById("cmts_"+post.id);
+  const ccount=document.getElementById("ccount_"+post.id);
+  if(ccount) ccount.textContent=(post.comments||[]).length+" মন্তব্য";
+  if(sec && sec.style.display==="none"){
+    const clist=document.getElementById("clist_"+post.id);
+    if(clist) clist.innerHTML=renderCommentList(post.comments,post.id);
+  }
+
+  // Reactions (skip if user just reacted — _reactionInProgress guard)
+  if(!_reactionInProgress){
+    const reacted=localStorage.getItem(getReactedKey(post.id));
+    const card=document.getElementById("post_"+post.id);
+    if(card) card.querySelectorAll(".reaction-btn").forEach(btn=>{
+      const btnEmoji=btn.querySelector(".emoji").textContent.trim();
+      btn.querySelector(".reaction-count").textContent=post.reactions[emojiToKey(btnEmoji)]||post.reactions[btnEmoji]||"";
+      const isActive=btnEmoji===reacted;
+      btn.classList.toggle("reacted",isActive);
+      const emojiEl=btn.querySelector(".emoji");
+      const anim=btn.dataset.anim;
+      if(isActive) emojiEl.classList.add(anim);
+      else         emojiEl.classList.remove(anim);
+    });
+  }
+
+  // Post time refresh
+  const pt=document.querySelector(`#post_${post.id} .post-time`);
+  if(pt) pt.textContent=timeAgo(post.time);
+}
+
+function renderFeed(forceFullRender){
+  // Hide skeleton on first render
+  const sk=document.getElementById("skeletonLoader");
+  if(sk) sk.style.display="none";
+
+  const feed=document.getElementById("feed");
+  const empty=document.getElementById("emptyState");
+  const filtered=getFilteredPosts();
+  updateFilterResultInfo(filtered.length,posts.length);
+
+  if(!filtered.length){
+    feed.innerHTML="";
+    if(isLoading) return;
+    empty.style.display="block";
+    if(posts.length){
+      empty.querySelector(".empty-icon").textContent="🔍";
+      empty.querySelector(".empty-title").textContent="কোনো পোস্ট পাওয়া যায়নি";
+      empty.querySelector(".empty-sub").textContent="এই সময়ের মধ্যে কোনো পোস্ট নেই";
+    } else {
+      empty.querySelector(".empty-icon").textContent="📭";
+      empty.querySelector(".empty-title").textContent="এখনো কোনো পোস্ট নেই";
+      empty.querySelector(".empty-sub").textContent="এডমিন পোস্ট করলে এখানে দেখাবে";
+    }
+    return;
+  }
+  empty.style.display="none";
+
+  // ── First load or forced full render ──
+  if(forceFullRender || !feed.querySelector(".post-card")){
+    feed.innerHTML=filtered.map(post=>buildPostHTML(post)).join("");
+    setTimeout(()=>{initAllSwipes();trackViews();},0);
+    return;
+  }
+
+  // ── Smart diff render ──
+  const existingIds=new Set([...feed.querySelectorAll(".post-card")].map(el=>el.id.replace("post_","")));
+  const filteredIds=new Set(filtered.map(p=>p.id));
+
+  // 1. Remove cards that are no longer in filtered list
+  existingIds.forEach(id=>{
+    if(!filteredIds.has(id)){
+      const el=document.getElementById("post_"+id);
+      if(el){ el.style.animation="fadeOut 0.3s ease forwards"; setTimeout(()=>el.remove(),280); }
+    }
+  });
+
+  // 2. Add new cards / soft-update existing ones
+  let prevEl=null;
+  filtered.forEach(post=>{
+    const existing=document.getElementById("post_"+post.id);
+    if(existing){
+      softUpdatePost(post);
+      prevEl=existing;
+    } else {
+      // New post — insert in correct order
+      const tmp=document.createElement("div");
+      tmp.innerHTML=buildPostHTML(post).trim();
+      const newCard=tmp.firstChild;
+      if(prevEl){
+        prevEl.insertAdjacentElement("afterend",newCard);
+      } else {
+        feed.prepend(newCard);
+      }
+      prevEl=newCard;
+      setTimeout(()=>{
+        const wrap=newCard.querySelector(".post-media[data-count]");
+        if(wrap){ goToSlide(wrap.dataset.id,0); if(parseInt(wrap.dataset.count||"1")>1&&!wrap.dataset.swipeInit){wrap.dataset.swipeInit="1";initSwipe(wrap);} }
+        trackViews();
+      },0);
+    }
+  });
+
+  // 3. Re-order DOM to match filtered array order (handles pin/unpin)
+  filtered.forEach((post,i)=>{
+    const el=document.getElementById("post_"+post.id);
+    const children=[...feed.querySelectorAll(".post-card")];
+    if(el && children[i] && children[i].id !== el.id){
+      feed.insertBefore(el, children[i]);
+    }
+  });
+}
+
+function renderMedia(post){
+  if(!post.media||!post.media.length) return "";
+  const multiple=post.media.length>1;
+  const items=post.media.map((m,i)=>{
+    if(m.type.startsWith("video"))
+      return `<div class="slide-item"><video src="${m.url}" controls playsinline></video></div>`;
+    return `<div class="slide-item"><img src="${m.url}" alt="ছবি" onclick="openLightbox('${post.id}',${i})" loading="lazy"></div>`;
+  }).join("");
+  const dots=multiple?`<div class="media-dots">${post.media.map((_,i)=>`<span class="media-dot${i===0?" active":""} dot_${post.id}"></span>`).join("")}</div>`:"";
+  const badge=multiple?`<div class="media-count-badge">1 / ${post.media.length}</div>`:"";
+  const arrows=multiple?`
+    <button class="slide-arrow prev" id="arr_prev_${post.id}" onclick="changeSlide('${post.id}',-1)" aria-label="আগের">&#8249;</button>
+    <button class="slide-arrow next" id="arr_next_${post.id}" onclick="changeSlide('${post.id}',1)"  aria-label="পরের">&#8250;</button>`:"";
+  return `<div class="post-media" id="slide_${post.id}" data-cur="0" data-count="${post.media.length}" data-id="${post.id}">
+    <div class="slides-track" id="track_${post.id}">${items}</div>${arrows}${dots}${badge}</div>`;
+}
+
+function parseCaption(text){
+  // Convert **text** → bold, [blue]text[/blue] → blue, [red]text[/red] → red
+  return escHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[blue\]([\s\S]+?)\[\/blue\]/g, '<span style="color:#1d6ebb">$1</span>')
+    .replace(/\[red\]([\s\S]+?)\[\/red\]/g,   '<span style="color:#c0392b">$1</span>');
+}
+
+function renderCaption(text){
+  const limit=180;
+  const parsed=parseCaption(text);
+  if(text.length<=limit) return `<div class="post-caption">${parsed}</div>`;
+  // For short preview, slice raw text then parse
+  const shortParsed=parseCaption(text.slice(0,limit));
+  const dataFull=parsed.replace(/"/g,"&quot;");
+  return `<div class="post-caption" data-full="${dataFull}">${shortParsed}... <button class="post-caption-toggle" onclick="toggleCaption(this)">বিস্তারিত পড়ুন...</button></div>`;
+}
+function toggleCaption(btn){
+  const el=btn.parentElement;
+  const full=el.getAttribute("data-full");
+  if(full){ el.innerHTML=`<div class="post-caption">${full}</div>`; }
+}
+
+// ── Formatting helpers ──
+function applyFormat(textareaId, type){
+  const ta = document.getElementById(textareaId);
+  if(!ta) return;
+  const start = ta.selectionStart;
+  const end   = ta.selectionEnd;
+  const sel   = ta.value.slice(start, end);
+  let wrapped, prefixLen;
+  if(type==='bold'){
+    const inner = sel || 'বোল্ড লেখা';
+    wrapped = `**${inner}**`;
+    prefixLen = 2;
+  } else if(type==='blue'){
+    const inner = sel || 'নীল লেখা';
+    wrapped = `[blue]${inner}[/blue]`;
+    prefixLen = 6;
+  } else {
+    const inner = sel || 'লাল লেখা';
+    wrapped = `[red]${inner}[/red]`;
+    prefixLen = 5;
+  }
+  ta.value = ta.value.slice(0, start) + wrapped + ta.value.slice(end);
+  const innerText = sel || (type==='bold' ? 'বোল্ড লেখা' : type==='blue' ? 'নীল লেখা' : 'লাল লেখা');
+  ta.focus();
+  ta.setSelectionRange(start + prefixLen, start + prefixLen + innerText.length);
+}
+
+function handleCaptionKeydown(e, textareaId){
+  if(e.ctrlKey && e.key==='b'){ e.preventDefault(); applyFormat(textareaId,'bold'); }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  DRAWER
+// ══════════════════════════════════════════════════════════════
+const DRAWER_CACHE_KEY = "bb_drawer_cache";
+
+async function loadDrawerData(){
+  // Cache থেকে আগে দেখাও
+  try {
+    const raw = localStorage.getItem(DRAWER_CACHE_KEY);
+    if(raw) return JSON.parse(raw);
+  } catch(e){}
+  // Cache নেই — Firestore থেকে আনো
+  try {
+    const s=await getDoc(drawerDoc);
+    const data = s.exists()?s.data():getDefaultDrawer();
+    localStorage.setItem(DRAWER_CACHE_KEY, JSON.stringify(data));
+    return data;
+  } catch { return getDefaultDrawer(); }
+}
+function getDefaultDrawer(){ return {icon:"🌿",title:"Beautiful Bhaluka",subtitle:"কমিউনিটি ফিড",tagline:"",items:[]}; }
+async function saveDrawerData(data){
+  await setDoc(drawerDoc,data);
+  // Save করলে cache আপডেট করো
+  try { localStorage.setItem(DRAWER_CACHE_KEY, JSON.stringify(data)); } catch(e){}
+}
+
+let drawerOpen=false;
+function toggleDrawer(){ drawerOpen?closeDrawer():openDrawer(); }
+async function openDrawer(){
+  drawerOpen=true;
+  await renderDrawer();
+  document.getElementById("appDrawer").classList.add("open");
+  document.getElementById("drawerOverlay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+  drawerOpen=false;
+  document.getElementById("appDrawer").classList.remove("open");
+  document.getElementById("drawerOverlay").classList.remove("open");
+  document.body.style.overflow="";
+}
+async function renderDrawer(){
+  const d=await loadDrawerData();
+  // Header logo
+  const headerIcon = document.getElementById("headerLogoIcon");
+  const headerText = document.getElementById("headerLogoText");
+  const headerSub  = document.getElementById("headerLogoSub");
+  if(headerText) headerText.textContent = d.title||"Beautiful Bhaluka";
+  if(headerSub)  headerSub.textContent  = d.subtitle||"কমিউনিটি ফিড";
+  if(headerIcon) {
+    if(d.logoImg) headerIcon.innerHTML = `<img src="${d.logoImg}" alt="logo">`;
+    else headerIcon.innerHTML = d.icon||"🔞";
+  }
+  // Logo preview in settings
+  const prev = document.getElementById("logoImgPreview");
+  if(prev) prev.innerHTML = d.logoImg?`<img src="${d.logoImg}" style="width:100%;height:100%;object-fit:contain;">`:d.icon||"🔞";
+  document.getElementById("drawerLogoIcon").textContent =d.logoImg?"":d.icon||"🔞";
+  document.getElementById("drawerLogoText").textContent =d.title||"Beautiful Bhaluka";
+  document.getElementById("drawerLogoSub").textContent  =d.subtitle||"";
+  document.getElementById("drawerTagline").textContent  =d.tagline||"";
+  document.getElementById("drawerTagline").style.display=d.tagline?"block":"none";
+  const body=document.getElementById("drawerBody");
+  if(!d.items||!d.items.length){
+    body.innerHTML=`<div style="padding:30px 20px;text-align:center;color:var(--text-muted);font-size:0.85rem;">কোনো মেনু আইটেম নেই</div>`;
+    return;
+  }
+  let html=`<div class="drawer-section-label">মেনু</div>`;
+  d.items.forEach(item=>{
+    const ext=item.target==="_blank"?`<span class="drawer-item-ext">↗</span>`:"";
+    html+=`<a class="drawer-item" href="${escHtml(item.url)}" target="${item.target||'_self'}" onclick="closeDrawer()">
+      <span class="drawer-item-icon">${item.icon||"🔗"}</span>
+      <span class="drawer-item-text">${escHtml(item.label)}</span>${ext}</a>`;
+  });
+  body.innerHTML=html;
+}
+async function saveHeaderQuick(){
+  const d = await loadDrawerData();
+  const icon  = document.getElementById("headerIconQuick").value.trim();
+  const title = document.getElementById("headerTitleQuick").value.trim();
+  const sub   = document.getElementById("headerSubQuick").value.trim();
+  if(icon)  d.icon     = icon;
+  if(title) d.title    = title;
+  if(sub!==undefined) d.subtitle = sub;
+  await saveDrawerData(d);
+  applyDrawer(d);
+  // sync to main drawer fields too
+  document.getElementById("drawerSettingIcon").value     = d.icon||"";
+  document.getElementById("drawerSettingTitle").value    = d.title||"";
+  document.getElementById("drawerSettingSubtitle").value = d.subtitle||"";
+  showToast("✅ হেডার আপডেট হয়েছে");
+}
+
+async function openDrawerSettingsTab(){
+  const d=await loadDrawerData();
+  document.getElementById("drawerSettingIcon").value    =d.icon||"";
+  document.getElementById("drawerSettingTitle").value   =d.title||"";
+  document.getElementById("drawerSettingSubtitle").value=d.subtitle||"";
+  // Quick header fields in info tab
+  const qi = document.getElementById("headerIconQuick");
+  const qt = document.getElementById("headerTitleQuick");
+  const qs = document.getElementById("headerSubQuick");
+  const qp = document.getElementById("logoImgPreviewQuick");
+  if(qi) qi.value = d.icon||"";
+  if(qt) qt.value = d.title||"";
+  if(qs) qs.value = d.subtitle||"";
+  if(qp) qp.innerHTML = d.logoImg?`<img src="${d.logoImg}" style="width:100%;height:100%;object-fit:contain;">`:d.icon||"🔞";
+  document.getElementById("drawerSettingTagline").value =d.tagline||"";
+  renderMenuItemsList();
+}
+async function saveDrawerSettings(){
+  const d=await loadDrawerData();
+  d.icon    =document.getElementById("drawerSettingIcon").value.trim()||"🌿";
+  d.title   =document.getElementById("drawerSettingTitle").value.trim()||"Beautiful Bhaluka";
+  d.subtitle=document.getElementById("drawerSettingSubtitle").value.trim();
+  d.tagline =document.getElementById("drawerSettingTagline").value.trim();
+  await saveDrawerData(d);
+  showToast("✅ ড্রয়ার হেডার সেভ হয়েছে");
+}
+async function addMenuItem(){
+  const icon  =document.getElementById("newMenuIcon").value.trim()||"🔗";
+  const label =document.getElementById("newMenuLabel").value.trim();
+  const url   =document.getElementById("newMenuUrl").value.trim()||"#";
+  const target=document.getElementById("newMenuTarget").value;
+  if(!label){showToast("⚠️ নাম / লেবেল দিন");return;}
+  const d=await loadDrawerData();
+  if(!d.items)d.items=[];
+  d.items.push({icon,label,url,target});
+  await saveDrawerData(d);
+  ["newMenuIcon","newMenuLabel","newMenuUrl"].forEach(x=>document.getElementById(x).value="");
+  renderMenuItemsList();
+  showToast("✅ মেনু আইটেম যোগ হয়েছে");
+}
+async function removeMenuItem(idx){
+  const d=await loadDrawerData();
+  d.items.splice(idx,1);
+  await saveDrawerData(d);
+  renderMenuItemsList();
+  showToast("🗑️ আইটেম সরানো হয়েছে");
+}
+async function moveMenuItem(idx,dir){
+  const d=await loadDrawerData();
+  const ni=idx+dir;
+  if(ni<0||ni>=d.items.length)return;
+  [d.items[idx],d.items[ni]]=[d.items[ni],d.items[idx]];
+  await saveDrawerData(d);
+  renderMenuItemsList();
+}
+async function renderMenuItemsList(){
+  const d=await loadDrawerData();
+  const el=document.getElementById("menuItemsList"); if(!el)return;
+  if(!d.items||!d.items.length){
+    el.innerHTML=`<div style="font-size:0.82rem;color:var(--text-muted);text-align:center;padding:10px 0;">কোনো আইটেম নেই</div>`;
+    return;
+  }
+  el.innerHTML=d.items.map((item,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:10px;padding:9px 12px;margin-bottom:7px;">
+      <span style="font-size:1.1rem;width:24px;text-align:center;">${item.icon||"🔗"}</span>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:0.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.label)}</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.url)}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0;">
+        ${i>0?`<button onclick="moveMenuItem(${i},-1)" style="background:none;border:1px solid var(--border);color:var(--text-muted);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:0.8rem;">↑</button>`:""}
+        ${i<d.items.length-1?`<button onclick="moveMenuItem(${i},1)" style="background:none;border:1px solid var(--border);color:var(--text-muted);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:0.8rem;">↓</button>`:""}
+        <button onclick="removeMenuItem(${i})" style="background:rgba(248,81,73,0.15);border:1px solid rgba(248,81,73,0.3);color:var(--danger);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:0.8rem;">✕</button>
+      </div>
+    </div>`).join("");
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SHARE / DEEP LINK
+// ══════════════════════════════════════════════════════════════
+function sharePost(postId) {
+  const post = posts.find(p=>p.id===postId);
+  const pNum = post && post.postNum ? post.postNum : postId;
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("p", pNum);
+  const link = url.toString();
+
+  const doCopy = () => {
+
+    const btn = document.getElementById("sharebtn_"+postId);
+    if(btn){ btn.innerHTML=`✅ কপি হয়েছে`; btn.classList.add("copied"); setTimeout(()=>{ btn.innerHTML=`🔗 শেয়ার`; btn.classList.remove("copied"); },2000); }
+    showToast("🔗 পারমানেন্ট লিংক কপি হয়েছে!");
+  };
+
+  if(navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(doCopy).catch(()=>{
+      const ta = document.createElement("textarea");
+      ta.value = link; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      doCopy();
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = link; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    doCopy();
+  }
+}
+
+function handleDeepLink() {
+  const params = new URLSearchParams(window.location.search);
+  const pNum = params.get("p");
+  if(!pNum) return;
+
+  // postNum দিয়ে খোঁজো
+  let post = posts.find(p => String(p.postNum) === String(pNum));
+
+  // না পেলে time-ascending order-এ index দিয়ে fallback
+  if(!post) {
+    const sorted = [...posts].sort((a,b) => new Date(a.time) - new Date(b.time));
+    const idx = parseInt(pNum) - 1;
+    if(idx >= 0 && idx < sorted.length) post = sorted[idx];
+  }
+
+  if(!post) { showToast("⚠️ পোস্টটি পাওয়া যায়নি"); return; }
+
+  const el = document.getElementById("post_" + post.id);
+  if(!el) return;
+  el.scrollIntoView({ behavior:"smooth", block:"start" });
+  el.style.outline = "2px solid var(--accent2)";
+  el.style.outlineOffset = "3px";
+  setTimeout(()=>{ el.style.outline=""; el.style.outlineOffset=""; }, 2500);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════════════════════
+function escHtml(t){
+  return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function timeAgo(iso){
+  if(!iso) return "";
+  const diff=(Date.now()-new Date(iso))/1000;
+  const date=new Date(iso);
+  const monthsBn=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  const dateStr=`${date.getDate()} ${monthsBn[date.getMonth()]} ${date.getFullYear()}`;
+  if(diff<60)    return `এইমাত্র · ${dateStr}`;
+  if(diff<3600)  return `${Math.floor(diff/60)} মিনিট আগে · ${dateStr}`;
+  if(diff<86400) return `${Math.floor(diff/3600)} ঘণ্টা আগে · ${dateStr}`;
+  if(diff<604800)return `${Math.floor(diff/86400)} দিন আগে · ${dateStr}`;
+  return dateStr;
+}
+function showToast(msg){
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2400);
+}
+
+// ══════════════════════════════════════════════════════════════
+//  THEME
+// ══════════════════════════════════════════════════════════════
+function applyTheme(mode){
+  if(mode==="dark"){ document.documentElement.classList.add("dark"); document.documentElement.classList.remove("light"); document.getElementById("themeToggleBtn").textContent="🌙"; }
+  else             { document.documentElement.classList.remove("dark"); document.documentElement.classList.add("light"); document.getElementById("themeToggleBtn").textContent="☀️"; }
+}
+function toggleTheme(){
+  const isDark=document.documentElement.classList.contains("dark");
+  const next=isDark?"light":"dark";
+  localStorage.setItem("bb_theme",next); applyTheme(next);
+}
+applyTheme(localStorage.getItem("bb_theme")||"light");
+
+// ══════════════════════════════════════════════════════════════
+//  KEYBOARD / MODAL CLOSE
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll(".modal-overlay").forEach(el=>{
+  el.addEventListener("click",e=>{if(e.target===el)closeModal(el.id);});
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeLightbox();
+  if(e.key==="ArrowRight"&&lbMedia.length) lbGo(lbIdx+1);
+  if(e.key==="ArrowLeft"&&lbMedia.length)  lbGo(lbIdx-1);
+});
+
+// ══════════════════════════════════════════════════════════════
+//  EXPOSE GLOBALS (onclick= in HTML needs window scope)
+// ══════════════════════════════════════════════════════════════
+Object.assign(window,{
+  toggleDrawer,openDrawer,closeDrawer,
+  openAdminLogin,adminLogin,adminLogout,
+  openProfileModal,switchProfileTab,saveProfileInfo,handleAvatarUpload,changePassword,
+  addNewAdmin,removeAdmin,
+  openModal,closeModal,
+  openPostModal,handleMediaSelect,removeFile,submitPost,
+  confirmDelete,
+  togglePostMenu,togglePin,
+  openEditModal,removeExistingMedia,handleEditMediaSelect,renderEditNewPreviews,saveEditPost,
+  toggleReaction,
+  toggleComments,submitComment,
+  changeSlide,openLightbox,closeLightbox,lbGo,
+  setFilter,clearFilter,setTypeFilter,
+  saveDrawerSettings,addMenuItem,removeMenuItem,moveMenuItem,renderMenuItemsList,
+  toggleTheme,
+  sharePost,
+  renderFeed,
+  toggleCaption,
+  applyFormat,
+  handleCaptionKeydown,
+
+  refreshFeed,
+});
+
+
+
+// ══════════════════════════════════════════════════════════════
+//  REFRESH FEED
+// ══════════════════════════════════════════════════════════════
+async function refreshFeed() {
+  const btn = document.getElementById("refreshFeedBtn");
+  const icon = btn ? btn.querySelector(".refresh-icon") : null;
+  if(btn) btn.disabled = true;
+  if(icon) icon.style.animation = "spin 0.7s linear infinite";
+  try {
+    const q = query(postsCol, orderBy("time","desc"));
+    const snap = await getDocs(q);
+    posts = snap.docs.map(d => {
+      const data = d.data();
+      const rawR = data.reactions||{};
+      const normR = {};
+      for(const [k,v] of Object.entries(rawR)){
+        if(/^u[0-9a-f]+/.test(k)){ normR[k]=(normR[k]||0)+v; }
+        else { const sk=emojiToKey(k); normR[sk]=(normR[sk]||0)+v; }
+      }
+      return { id:d.id, ...data, reactions:normR, time:data.time?.toDate?.()?.toISOString()||new Date().toISOString() };
+    });
+    renderFeed(true);
+    showToast("✅ ফিড আপডেট হয়েছে");
+    // cache clear করো যাতে পরের visit এ fresh data আসে
+    try { localStorage.removeItem(CACHE_KEY); } catch(e){}
+  } catch(e) {
+    showToast("❌ রিফ্রেশ ব্যর্থ হয়েছে");
+  } finally {
+    if(btn) btn.disabled = false;
+    if(icon) icon.style.animation = "";
+  }
+}
+
+// ── Back to Top scroll listener ──
+window.addEventListener("scroll", () => {
+  const btn = document.getElementById("backToTopBtn");
+  if(!btn) return;
+  if(window.scrollY > 400) btn.classList.add("visible");
+  else btn.classList.remove("visible");
+}, { passive: true });
+
+// ══════════════════════════════════════════════════════════════
+//  VISITOR COUNTER
+// ══════════════════════════════════════════════════════════════
+
+
+
+
+
+
+
+
+// ══════════════════════════════════════════════════════════════
+//  INIT — Realtime listener
+// ══════════════════════════════════════════════════════════════
+const CACHE_KEY = "bb_posts_cache";
+const CACHE_TTL = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টা cache valid
+
+function normalizeDocs(docs){
+  return docs.map(d=>{
+    const data=d.data ? d.data() : d;
+    const rawR=data.reactions||{};
+    const normR={};
+    for(const [k,v] of Object.entries(rawR)){
+      if(/^u[0-9a-f]+/.test(k)){ normR[k]=(normR[k]||0)+v; }
+      else { const sk=emojiToKey(k); normR[sk]=(normR[sk]||0)+v; }
+    }
+    return { ...data, reactions:normR, time:data.time?.toDate?.()?.toISOString?.()|| data.time ||new Date().toISOString() };
+  });
+}
+
+function saveCache(data){
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch(e){}
+}
+
+function loadCache(){
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if(!raw) return null;
+    const { ts, data } = JSON.parse(raw);
+    if(Date.now() - ts > CACHE_TTL) return null; // মেয়াদ শেষ
+    return data;
+  } catch(e){ return null; }
+}
+
+async function fetchFromFirestore(){
+  const q=query(postsCol, orderBy("time","desc"));
+  const snap = await getDocs(q);
+  const data = normalizeDocs(snap.docs).map((p,i)=>({ id: snap.docs[i].id, ...p }));
+  saveCache(data);
+  return data;
+}
+
+async function init(){
+  await loadAdmins();
+  const savedId=sessionStorage.getItem(SESSION_KEY);
+  if(savedId&&admins.find(a=>a.id===savedId)){ isAdmin=true; currentAdminId=savedId; }
+  updateAdminUI();
+
+  // Cache থেকে আগে দেখাও — fast load
+  const cached = loadCache();
+  if(cached){
+    posts = cached;
+    isLoading = false;
+    renderFeed(true);
+    setTimeout(handleDeepLink, 100);
+    
+    // Background এ fresh data আনো (read হবে কিন্তু user অপেক্ষা করবে না)
+    fetchFromFirestore().then(fresh=>{ posts=fresh; renderFeed(false); }).catch(()=>{});
+    return;
+  }
+
+  // Cache নেই — সরাসরি Firestore থেকে আনো
+  try {
+    posts = await fetchFromFirestore();
+  } catch(e){ posts=[]; }
+  isLoading=false;
+  renderFeed(true);
+  setTimeout(handleDeepLink, 100);
+  
+}
+init();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b957adbfdf09417f8b6816e2d15a16a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
